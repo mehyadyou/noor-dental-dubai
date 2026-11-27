@@ -1,0 +1,43 @@
+---
+import { localizedHref, type JournalPost } from '../../data/clinicData';
+import type { Locale } from '../../i18n/translations';
+
+interface Props {
+  locale: Locale;
+  post: JournalPost;
+}
+
+const { locale, post } = Astro.props;
+const isAr = locale === 'ar';
+const d = post[locale];
+---
+
+<article class="py-14 lg:py-24 bg-brand-white">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6">
+    <a
+      href={localizedHref(locale, '/journal')}
+      class="inline-flex items-center gap-2 text-xs font-semibold text-ink-muted hover:text-[#02349B] mb-8"
+    >
+      <svg class="w-3.5 h-3.5 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6" />
+      </svg>
+      <span>{isAr ? 'العودة إلى المجلة' : 'Back to Journal'}</span>
+    </a>
+
+    <div class="flex items-center gap-3 text-xs font-semibold text-[#02349B] mb-3">
+      <span>{post.category[locale]}</span>
+      <span class="text-black/20">•</span>
+      <span class="text-ink-muted">{post.readTime[locale]}</span>
+    </div>
+
+    <h1 class="text-3xl sm:text-4xl font-bold text-ink tracking-tight leading-tight">{d.title}</h1>
+
+    <div class="my-8 rounded-[26px] overflow-hidden aspect-[16/9] bg-[#F4F7FB]">
+      <img src={post.image} alt={d.title} class="w-full h-full object-cover" />
+    </div>
+
+    <div class="space-y-5 text-base text-ink leading-relaxed">
+      {d.content.map((p) => <p>{p}</p>)}
+    </div>
+  </div>
+</article>

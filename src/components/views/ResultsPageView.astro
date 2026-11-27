@@ -1,0 +1,126 @@
+---
+import { galleryCases, localizedHref } from '../../data/clinicData';
+import type { Locale } from '../../i18n/translations';
+import PageHero from '../layout/PageHero.astro';
+import CaseStudies from '../sections/CaseStudies.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isAr = locale === 'ar';
+
+const filters = [
+  { id: 'all', label: isAr ? 'الكل' : 'All Cases' },
+  { id: 'veneers', label: isAr ? 'عدسات البورسلين' : 'Veneers' },
+  { id: 'implants', label: isAr ? 'زراعة الأسنان' : '3D Implants' },
+  { id: 'invisalign', label: isAr ? 'إنفزلاين' : 'Invisalign®' },
+  { id: 'whitening', label: isAr ? 'تبييض الليزر' : 'Whitening' },
+];
+---
+
+<PageHero
+  eyebrow={isAr ? 'معرض الابتسامات' : 'SMILE GALLERY'}
+  titleBold={isAr ? 'نتائج حقيقية،' : 'Real Cases,'}
+  titleLight={isAr ? 'موثقة سريرياً.' : 'Filterable by Treatment.'}
+  subtitle={isAr
+    ? 'تصفح حالات قبل وبعد مع التفاصيل السريرية لكل إجراء.'
+    : 'Inspect before-and-after clinical transformations across veneers, Swiss implants, clear aligners, and laser whitening.'}
+/>
+
+<!-- Filterable Clinical Cases Grid -->
+<section class="py-16 lg:py-20 bg-[#F8FAFC]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap gap-2 mb-10">
+      {
+        filters.map((f, idx) => (
+          <button
+            type="button"
+            data-res-filter={f.id}
+            class:list={[
+              'res-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors cursor-pointer',
+              idx === 0
+                ? 'bg-[#02349B] border-[#02349B] text-brand-white'
+                : 'bg-brand-white border-black/10 text-ink hover:border-[#02349B]',
+            ]}
+          >
+            {f.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      {
+        galleryCases.map((item) => {
+          const d = item[locale];
+          return (
+            <article
+              data-res-cat={item.category}
+              class="res-case-card bg-brand-white rounded-[26px] p-5 sm:p-6 border border-black/[0.06] space-y-5"
+            >
+              <div class="grid grid-cols-2 gap-3">
+                <div class="relative rounded-2xl overflow-hidden aspect-[4/3]">
+                  <img src={item.beforeImg} alt={`${d.title} Before`} class="w-full h-full object-cover" loading="lazy" />
+                  <span class="absolute top-2.5 start-2.5 px-2.5 py-1 rounded-full bg-black/45 text-[10px] font-medium text-brand-white">
+                    {isAr ? 'قبل' : 'Before'}
+                  </span>
+                </div>
+                <div class="relative rounded-2xl overflow-hidden aspect-[4/3]">
+                  <img src={item.afterImg} alt={`${d.title} After`} class="w-full h-full object-cover" loading="lazy" />
+                  <span class="absolute top-2.5 start-2.5 px-2.5 py-1 rounded-full bg-[#02349B] text-[10px] font-medium text-brand-white">
+                    {isAr ? 'بعد' : 'After'}
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <h3 class="text-lg font-bold text-ink">{d.title}</h3>
+                  <p class="text-xs text-ink-muted mt-0.5">{d.meta}</p>
+                </div>
+                <a
+                  href={localizedHref(locale, `/treatments/${item.treatmentSlug}`)}
+                  class="px-4 py-2 rounded-full text-xs font-semibold bg-[#F4F7FB] text-[#02349B] hover:bg-[#02349B] hover:text-brand-white transition-colors shrink-0"
+                >
+                  {isAr ? 'تفاصيل الإجراء' : 'Procedure'}
+                </a>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Interactive Comparison Slider -->
+<CaseStudies locale={locale} />
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const btns = document.querySelectorAll<HTMLButtonElement>('.res-filter-btn');
+    const cards = document.querySelectorAll<HTMLElement>('.res-case-card');
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-res-filter');
+        btns.forEach((b) => {
+          const active = b.getAttribute('data-res-filter') === cat;
+          b.classList.toggle('bg-[#02349B]', active);
+          b.classList.toggle('border-[#02349B]', active);
+          b.classList.toggle('text-brand-white', active);
+          b.classList.toggle('bg-brand-white', !active);
+          b.classList.toggle('border-black/10', !active);
+          b.classList.toggle('text-ink', !active);
+        });
+
+        cards.forEach((c) => {
+          const show = cat === 'all' || c.getAttribute('data-res-cat') === cat;
+          c.classList.toggle('hidden', !show);
+        });
+      });
+    });
+  });
+</script>

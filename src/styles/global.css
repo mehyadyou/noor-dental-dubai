@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-blue: #1F83FF;
+  --color-brand-cyan: #37D6FD;
+  --color-brand-white: #FFFFFF;
+  --color-brand-deep: #0441FB;
+  --color-brand-navy: #07253D;
+  --color-surface-ice: #F4F8FF;
+  --color-surface-tint: #EBF3FF;
+  --color-navy-muted: #3A556A;
+  --color-ink: #4F4F4F;
+  --color-ink-muted: #6B6B6B;
+
+  --font-sans: "Plus Jakarta Sans", "Alexandria", system-ui, -apple-system, sans-serif;
+  --font-arabic: "Alexandria", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #FFFFFF;
+    color: #07253D;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-width: thin;
+    scrollbar-color: #02349B #FFFFFF;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #FFFFFF;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #02349B;
+    border-radius: 9999px;
+    border: 2px solid #FFFFFF;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #001B52;
+  }
+
+  ::selection {
+    background-color: #1F83FF;
+    color: #FFFFFF;
+  }
+}
+
+.clinic-shadow {
+  box-shadow: 0 20px 50px -12px rgba(7, 37, 61, 0.08), 0 4px 16px -4px rgba(31, 131, 255, 0.06);
+}
+
+.clinic-card-hover {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+
+.clinic-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px -12px rgba(7, 37, 61, 0.12), 0 8px 20px -4px rgba(31, 131, 255, 0.12);
+}
+
+/* Bento Sculpted Single-Blue Bezel (Concentrated tightly on two opposite corners) */
+.bento-blue-bezel {
+  background: conic-gradient(
+    from 225deg at 50% 50%,
+    #0441FB 0deg,
+    #1F83FF 16deg,
+    #EDF1F7 44deg,
+    #EDF1F7 175deg,
+    #1F83FF 195deg,
+    #0441FB 210deg,
+    #EDF1F7 238deg,
+    #EDF1F7 345deg,
+    #0441FB 360deg
+  );
+}
+
+/* Luxury Preloader Logo Breath */
+@keyframes preloaderBreath {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.preloader-logo {
+  animation: preloaderBreath 1.8s ease-in-out infinite;
+}
+
+/* Sleek Editorial Page & Language Switch View Transitions */
+@keyframes pageFadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.992);
+  }
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(1.006);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+::view-transition-old(root) {
+  animation: 260ms cubic-bezier(0.22, 1, 0.36, 1) both pageFadeOut;
+}
+
+::view-transition-new(root) {
+  animation: 380ms cubic-bezier(0.22, 1, 0.36, 1) both pageFadeIn;
+}

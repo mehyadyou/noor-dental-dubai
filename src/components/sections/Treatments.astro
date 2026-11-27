@@ -1,0 +1,143 @@
+---
+import { translations, type Locale } from '../../i18n/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translations[locale];
+const [featured, ...secondary] = t.treatments.items;
+---
+
+<!-- Minimal Architectural Metrics Band -->
+<section class="bg-brand-white py-14 sm:py-20 lg:py-24">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+    <!-- Mobile-only Eyebrow -->
+    <div class="lg:hidden text-[11px] font-medium tracking-[0.2em] uppercase text-ink-muted mb-4">
+      {t.metricsEyebrow}
+    </div>
+
+    <div class="divide-y divide-brand-navy/10 border-y border-brand-navy/10 lg:border-y-0 lg:divide-y-0 lg:grid lg:grid-cols-4 lg:gap-y-12 lg:gap-x-8 lg:text-center">
+      {
+        t.metrics.map((m) => (
+          <div class="flex items-center justify-between gap-4 py-5 lg:py-0 lg:flex-col lg:justify-center">
+            <span class="text-4xl sm:text-5xl lg:text-[4.25rem] font-light lg:font-bold tracking-[-0.03em] lg:tracking-[-0.04em] text-ink leading-none">
+              {m.value}
+            </span>
+            <span class="text-xs sm:text-[13px] font-normal text-ink-muted lg:text-ink text-end lg:text-center lg:mt-3.5 tracking-wide">
+              {m.label}
+            </span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Signature Treatments Bento Section -->
+<section id="treatments" class="py-20 lg:py-28 bg-[#F8FAFC]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-12 lg:mb-14">
+      <span class="text-xs font-bold tracking-[0.18em] uppercase text-[#02349B]">{t.treatments.eyebrow}</span>
+      <h2 class="text-3xl sm:text-4xl font-bold text-ink mt-3 tracking-tight">{t.treatments.title}</h2>
+      <p class="text-base text-ink-muted mt-4 leading-relaxed">{t.treatments.subtitle}</p>
+    </div>
+
+    <!-- Bento Grid: 1 Wide Featured Card + 3 Equal Cards -->
+    <div class="space-y-6">
+      <!-- Featured Card 01 (Wide Sculpted Blue-Bezel Bento) -->
+      <div class="p-[6px] rounded-[30px] bento-blue-bezel shadow-[0_14px_34px_rgba(4,65,251,0.08)]">
+        <article class="group bg-brand-white rounded-[24px] p-7 sm:p-10 lg:p-12 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] grid lg:grid-cols-12 gap-8 items-center overflow-hidden relative">
+          <!-- Copy Side -->
+          <div class="lg:col-span-6 space-y-5 relative z-10">
+            <!-- Signature Double-Line Accent (matches Bento reference) -->
+            <div class="flex flex-col gap-1 w-7">
+              <span class="h-[2.5px] w-7 rounded-full bg-[#02349B]"></span>
+              <span class="h-[2.5px] w-4 rounded-full bg-[#37D6FD]"></span>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-semibold bg-[#02349B]/8 text-[#02349B]">
+                {featured.tag}
+              </span>
+              <span class="text-xs font-medium text-ink-muted">{featured.duration}</span>
+            </div>
+
+            <h3 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">{featured.title}</h3>
+            <p class="text-sm sm:text-base text-ink-muted leading-relaxed max-w-md">{featured.desc}</p>
+
+            <div class="pt-2">
+              <a
+                href="#booking"
+                data-select-service={0}
+                class="treatment-book-link inline-flex items-center gap-2 text-sm font-semibold text-[#02349B] hover:text-[#001B52] transition-colors"
+              >
+                <span>{t.treatments.bookAction}</span>
+                <svg class="w-4 h-4 rtl:rotate-180 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Visual Vector Stage (Pure white + mix-blend-multiply preserves all technical hairlines & soft glows) -->
+          <div class="lg:col-span-6 relative flex items-center justify-center min-h-[240px] sm:min-h-[290px] bg-brand-white">
+            <img
+              src={featured.image}
+              alt={featured.title}
+              class="relative z-10 w-full max-w-[380px] lg:max-w-[430px] h-auto object-contain mix-blend-multiply group-hover:scale-[1.03] transition-transform duration-500"
+              loading="lazy"
+            />
+          </div>
+        </article>
+      </div>
+
+      <!-- Secondary Row: 3 Clean Neutral-Bezel Bento Cards (keeps visual focus on Featured Card) -->
+      <div class="grid md:grid-cols-3 gap-4 lg:gap-6">
+        {
+          secondary.map((item, idx) => (
+            <div class="p-[5px] rounded-[28px] bg-[#ECEFF5] border border-black/[0.04] flex">
+              <article class="group bg-brand-white rounded-[23px] p-5 lg:p-7 border border-black/[0.04] shadow-[0_8px_24px_rgba(7,37,61,0.03)] flex flex-col justify-between w-full overflow-hidden">
+                <!-- Upper Vector Stage (Seamless white integration) -->
+                <div class="relative h-52 sm:h-56 flex items-center justify-center mb-5 bg-brand-white overflow-hidden">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    class="relative z-10 max-h-52 w-full object-contain mix-blend-multiply group-hover:scale-[1.04] transition-transform duration-500"
+                    loading="lazy"
+                  />
+                </div>
+
+                <!-- Lower Copy -->
+                <div class="space-y-3 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                      <span class="text-[11px] font-semibold text-[#02349B]">{item.tag}</span>
+                      <span class="text-[11px] font-medium text-ink-muted">{item.duration}</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-ink tracking-tight">{item.title}</h3>
+                    <p class="text-sm text-ink-muted mt-2 leading-relaxed">{item.desc}</p>
+                  </div>
+
+                  <div class="pt-4">
+                    <a
+                      href="#booking"
+                      data-select-service={idx + 1}
+                      class="treatment-book-link inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#02349B] hover:text-[#001B52] transition-colors"
+                    >
+                      <span>{t.treatments.bookAction}</span>
+                      <svg class="w-4 h-4 rtl:rotate-180 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

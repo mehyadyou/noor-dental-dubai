@@ -1,0 +1,74 @@
+---
+import { treatmentsData, localizedHref } from '../../data/clinicData';
+import type { Locale } from '../../i18n/translations';
+import PageHero from '../layout/PageHero.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isAr = locale === 'ar';
+---
+
+<PageHero
+  eyebrow={isAr ? 'العلاجات التخصصية' : 'SIGNATURE TREATMENTS'}
+  titleBold={isAr ? 'طب الأسنان التجميلي' : 'Clinical Precision,'}
+  titleLight={isAr ? 'بمعايير سويسرية.' : 'Tailored to Your Face.'}
+  subtitle={isAr
+    ? 'اختر أي إجراء لاستعراض المراحل السريرية، المواد المعتمدة، وشفافية الأسعار.'
+    : 'Explore each procedure’s digital workflow, biocompatible Swiss materials, transparent pricing, and 10-year warranty.'}
+/>
+
+<section class="py-16 lg:py-24 bg-[#F8FAFC]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    {
+      treatmentsData.map((item, idx) => {
+        const d = item[locale];
+        const href = localizedHref(locale, `/treatments/${item.slug}`);
+        return (
+          <div class:list={[idx === 0 ? 'p-[6px] rounded-[30px] bento-blue-bezel' : 'p-[5px] rounded-[28px] bg-[#ECEFF5] border border-black/[0.04]']}>
+            <article class="bg-brand-white rounded-[24px] p-7 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-7 space-y-5">
+                <div class="flex flex-wrap items-center gap-3">
+                  <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#02349B]/8 text-[#02349B]">{d.tag}</span>
+                  <span class="text-xs font-medium text-ink-muted">{d.duration}</span>
+                  <span class="text-xs font-semibold text-ink">• {d.startingPrice}</span>
+                </div>
+
+                <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">{d.title}</h2>
+                <p class="text-sm sm:text-base text-ink-muted leading-relaxed">{d.overview}</p>
+
+                <div class="grid sm:grid-cols-2 gap-2.5 pt-1">
+                  {d.idealFor.map((point) => (
+                    <div class="flex items-center gap-2 text-xs sm:text-sm text-ink">
+                      <span class="w-1.5 h-1.5 rounded-full bg-[#02349B] shrink-0"></span>
+                      <span>{point}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div class="pt-3 flex flex-wrap items-center gap-4">
+                  <a
+                    href={href}
+                    class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-[#02349B] text-brand-white hover:bg-[#001B52] transition-colors"
+                  >
+                    <span>{isAr ? 'استعراض التفاصيل والأسعار' : 'View Full Procedure & Pricing'}</span>
+                    <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                  </a>
+                  <span class="text-xs text-ink-muted">{d.installments}</span>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 flex items-center justify-center bg-brand-white">
+                <img src={item.image} alt={d.title} class="w-full max-w-[320px] h-auto object-contain mix-blend-multiply" loading="lazy" />
+              </div>
+            </article>
+          </div>
+        );
+      })
+    }
+  </div>
+</section>

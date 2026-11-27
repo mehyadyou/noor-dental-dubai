@@ -1,0 +1,15 @@
+---
+import SubpageLayout from '../../layouts/SubpageLayout.astro';
+import JournalArticleView from '../../components/views/JournalArticleView.astro';
+import { journalPosts } from '../../data/clinicData';
+
+export function getStaticPaths() {
+  return journalPosts.map((p) => ({ params: { slug: p.slug }, props: { post: p } }));
+}
+
+const { post } = Astro.props;
+---
+
+<SubpageLayout locale="en" currentPath={`/journal/${post.slug}`}>
+  <JournalArticleView locale="en" post={post} />
+</SubpageLayout>

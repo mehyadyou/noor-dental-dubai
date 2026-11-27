@@ -1,0 +1,440 @@
+---
+import { translations, type Locale } from "../../i18n/translations";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translations[locale];
+---
+
+<section id="doctors" class="py-20 lg:py-28 bg-brand-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="mb-10 lg:mb-14">
+      <div class="inline-flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#02349B]"></span>
+        <span class="text-xs font-semibold tracking-[0.18em] uppercase text-ink-muted">
+          {t.doctors.eyebrow}
+        </span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] tracking-tight mt-2.5 leading-tight">
+        <span class="font-bold text-ink">{t.doctors.titleBold}</span>
+        <span class="block font-light text-ink-muted">
+          {t.doctors.titleLight}
+        </span>
+      </h2>
+    </div>
+
+    <!-- Expandable Specialists Showcase -->
+    <!-- .doc-showcase is a size container: children use cqw to know their final widths -->
+    <div class="doc-showcase" style={`--doc-n:${t.doctors.items.length}`}>
+      <div class="doc-grid grid grid-cols-1 md:grid-cols-2 lg:flex lg:flex-row gap-5 lg:h-[460px]">
+        {t.doctors.items.map((doc, idx) => {
+          const isActive = idx === 0;
+          const waHref = `https://wa.me/97143889400?text=${encodeURIComponent(doc.whatsappText)}`;
+
+          return (
+            <article
+              data-doc-card={idx}
+              data-active={isActive ? "true" : "false"}
+              class="doc-card group relative min-w-0"
+            >
+              <!-- EXPANDED VIP DOSSIER VIEW -->
+              <div class="doc-expanded rounded-[28px] overflow-hidden border border-black/[0.06] bg-[#F5F7FA]">
+                <!-- Inner has a FIXED final width on desktop → no reflow while the card animates -->
+                <div class="doc-expanded-inner p-4 sm:p-5 grid sm:grid-cols-12 gap-5 sm:gap-6 items-center">
+                  <!-- Left Portrait -->
+                  <div class="sm:col-span-6 h-72 sm:h-[380px] lg:h-full rounded-[22px] overflow-hidden bg-[#EAEFF5]">
+                    <img
+                      src={doc.image}
+                      alt={doc.name}
+                      class="doc-portrait-img w-full h-full object-cover object-top"
+                      loading="lazy"
+                    />
+                  </div>
+
+                  <!-- Right VIP Dossier -->
+                  <div class="sm:col-span-6 flex flex-col justify-center space-y-4 px-2 pb-2 sm:py-2">
+                    <div class="doc-reveal" style="--i:0">
+                      <span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold tracking-[0.12em] uppercase bg-[#02349B]/10 text-[#02349B]">
+                        {doc.badge}
+                      </span>
+
+                      <h3 class="text-2xl sm:text-[1.75rem] font-bold text-ink tracking-tight mt-3 leading-tight">
+                        {doc.name}
+                      </h3>
+                      <p class="text-xs font-medium text-ink-muted mt-1.5">
+                        {doc.credentials}
+                      </p>
+                    </div>
+
+                    <p
+                      class="doc-reveal text-sm sm:text-[15px] text-ink leading-relaxed font-normal"
+                      style="--i:1"
+                    >
+                      {doc.quote}
+                    </p>
+
+                    <!-- Spoken Languages -->
+                    <div
+                      class="doc-reveal flex flex-wrap gap-2 pt-1"
+                      style="--i:2"
+                    >
+                      {doc.languages.map((lang) => (
+                        <span class="px-3 py-1 rounded-full text-[11px] font-medium bg-brand-white border border-black/[0.07] text-ink">
+                          {lang}
+                        </span>
+                      ))}
+                    </div>
+
+                    <!-- Direct Personalized WhatsApp CTA -->
+                    <div class="doc-reveal pt-2" style="--i:3">
+                      <a
+                        href={waHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-semibold bg-[#02349B] text-brand-white hover:bg-[#001B52] transition-colors shadow-sm shadow-[#02349B]/20"
+                      >
+                        <span>{doc.ctaLabel}</span>
+                        <svg
+                          class="w-3.5 h-3.5 rtl:-scale-x-100"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.2"
+                          aria-hidden="true"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M7 17L17 7M9 7h8v8"
+                          />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- COLLAPSED PORTRAIT VIEW (with signature Bento-Notch Cutout) -->
+              <div
+                class="doc-collapsed relative w-full h-[460px] md:h-[360px] lg:h-full bg-[#F5F7FA] rounded-[28px]"
+                role="button"
+                tabindex="0"
+                aria-expanded={isActive ? "true" : "false"}
+                aria-label={doc.name}
+              >
+                <!-- Clipped container follows the card size; the image keeps a fixed final width -->
+                <div class="absolute inset-0 isolate rounded-[28px] overflow-hidden bg-[#EAEFF5]">
+                  <img
+                    src={doc.image}
+                    alt={doc.name}
+                    class="doc-collapsed-img block h-full w-full object-cover object-[center_12%] grayscale-[45%] opacity-90 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-[1.02] transition-all duration-500"
+                    loading="lazy"
+                  />
+                </div>
+
+                <span class="absolute top-4 end-4 z-20 w-9 h-9 rounded-full bg-brand-navy text-brand-white flex items-center justify-center group-hover:bg-[#02349B] transition-colors">
+                  <svg
+                    class="w-4 h-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    aria-hidden="true"
+                  >
+                    <path stroke-linecap="round" d="M12 5v14M5 12h14" />
+                  </svg>
+                </span>
+
+                <!-- Bottom-Start White Bento-Notch (sibling outside overflow-hidden) -->
+                <div class="doc-notch absolute bottom-0 start-0 z-20 flex flex-col justify-center ps-4">
+                  <div
+                    aria-hidden="true"
+                    class="doc-notch-body bg-brand-white"
+                  ></div>
+
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 32 32"
+                    class="doc-notch-fillet pointer-events-none text-brand-white rtl:-scale-x-100"
+                    fill="currentColor"
+                  >
+                    <path d="M-1 0 H0 A32 32 0 0 0 32 32 V33 H-1 Z" />
+                  </svg>
+
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 116.53 102"
+                    class="doc-notch-curve pointer-events-none text-brand-white rtl:-scale-x-100"
+                    fill="currentColor"
+                  >
+                    <path d="M-1 0 H0 A50.2 50.2 0 0 1 45.37 28.71 L64.47 69.05 A57.6 57.6 0 0 0 116.53 102 V103 H-1 Z" />
+                  </svg>
+
+                  <div class="relative min-w-0">
+                    <div class="text-sm sm:text-base font-bold text-ink leading-tight line-clamp-2">
+                      {doc.name}
+                    </div>
+                    <div class="text-xs text-ink-muted truncate mt-1">
+                      {doc.shortSpecialty}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ───────── Notch geometry ───────── */
+  .doc-notch {
+    --notch-h: 76px;
+    --notch-r: 26px;
+    height: var(--notch-h);
+    max-width: calc(
+      var(--doc-collapsed-w, 100%) - var(--notch-h) * 0.85 - 28px
+    );
+  }
+  .doc-notch-body {
+    position: absolute;
+    top: 0;
+    bottom: -1px;
+    inset-inline-start: -1px;
+    inset-inline-end: calc(var(--notch-h) * 0.3 - 1px);
+  }
+  .doc-notch-fillet {
+    position: absolute;
+    bottom: 100%;
+    inset-inline-start: 0;
+    width: var(--notch-r);
+    height: var(--notch-r);
+    overflow: visible;
+  }
+  .doc-notch-curve {
+    position: absolute;
+    bottom: 0;
+    inset-inline-start: calc(100% - var(--notch-h) * 0.3);
+    width: calc(var(--notch-h) * 116.53 / 102);
+    height: var(--notch-h);
+    max-width: none;
+    overflow: visible;
+  }
+
+  /* ───────── Motion system ───────── */
+  .doc-showcase {
+    container-type: inline-size;
+    --doc-ease: cubic-bezier(0.32, 0.72, 0, 1); /* soft, iOS-like */
+  }
+
+  .doc-card {
+    scroll-margin-top: 96px; /* clearance for a sticky header */
+  }
+  .doc-card[data-active="false"] {
+    cursor: pointer;
+  }
+
+  /* Keyboard focus ring (the collapsed layer is the interactive element) */
+  .doc-collapsed:focus-visible {
+    outline: 3px solid #02349b;
+    outline-offset: 3px;
+  }
+
+  @keyframes docMobileReveal {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ───────── Mobile + tablet (< 1024px): simple swap + light reveal ───────── */
+  @media (max-width: 1023px) {
+    .doc-card[data-active="true"] .doc-collapsed,
+    .doc-card[data-active="false"] .doc-expanded {
+      display: none;
+    }
+    .doc-card[data-active="true"] .doc-expanded,
+    .doc-card[data-active="false"] .doc-collapsed {
+      animation: docMobileReveal 360ms var(--doc-ease) both;
+    }
+
+    /* The active card is always first, the rest stack below it */
+    .doc-card[data-active="true"] {
+      order: -1;
+    }
+  }
+
+  /* ───────── Tablet (iPad Air 768–1023px) ─────────
+     Active card spans the full width, collapsed cards sit side-by-side below it */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .doc-card[data-active="true"] {
+      grid-column: span 2 / span 2;
+    }
+
+    /* Odd number of collapsed cards: let the last one fill the row */
+    .doc-card[data-active="false"]:last-child:nth-child(even) {
+      grid-column: span 2 / span 2;
+    }
+  }
+
+  /* ───────── Desktop: width animates, inner content keeps its FINAL fixed width ───────── */
+  @media (min-width: 1024px) {
+    .doc-card {
+      /* final widths = (container − gaps) × share  ·  gap-5 = 1.25rem · active flex = 2.2 */
+      --doc-expanded-w: calc(
+        (100cqw - (var(--doc-n) - 1) * 1.25rem) * 2.2 / (var(--doc-n) + 1.2) -
+          2px
+      );
+      --doc-collapsed-w: calc(
+        (100cqw - (var(--doc-n) - 1) * 1.25rem) / (var(--doc-n) + 1.2)
+      );
+
+      flex: 1 1 0%;
+      transition: flex-grow 650ms var(--doc-ease);
+    }
+    .doc-card[data-active="true"] {
+      flex-grow: 2.2;
+    }
+
+    /* Both layers fill the card; only one is visible at a time */
+    .doc-expanded,
+    .doc-collapsed {
+      position: absolute;
+      inset: 0;
+      display: block;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: 0;
+      transition:
+        opacity 180ms ease-out,
+        visibility 0s linear 180ms;
+    }
+    .doc-card[data-active="true"] .doc-expanded,
+    .doc-card[data-active="false"] .doc-collapsed {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 20;
+      transition:
+        opacity 380ms ease-out 140ms,
+        visibility 0s;
+    }
+
+    /* Fixed-size inner content: the card only "reveals" it */
+    .doc-expanded-inner {
+      width: var(--doc-expanded-w);
+      height: 100%;
+    }
+    .doc-collapsed-img {
+      width: var(--doc-collapsed-w);
+      max-width: none;
+    }
+
+    /* Portrait: gentle zoom-out as the card opens */
+    .doc-portrait-img {
+      transform: scale(1.08);
+      transition: transform 250ms ease-out;
+    }
+    .doc-card[data-active="true"] .doc-portrait-img {
+      transform: scale(1);
+      transition: transform 1100ms var(--doc-ease) 120ms;
+    }
+
+    /* Staggered text reveal */
+    .doc-reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition:
+        opacity 150ms ease-out,
+        transform 150ms ease-out;
+    }
+    .doc-card[data-active="true"] .doc-reveal {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 500ms var(--doc-ease) calc(220ms + var(--i, 0) * 70ms),
+        transform 650ms var(--doc-ease) calc(220ms + var(--i, 0) * 70ms);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .doc-card,
+    .doc-card * {
+      transition-duration: 1ms !important;
+      transition-delay: 0s !important;
+      animation-duration: 1ms !important;
+    }
+  }
+</style>
+
+<script>
+  function initDoctorsShowcase() {
+    const cards = Array.from(
+      document.querySelectorAll<HTMLElement>(".doc-card"),
+    );
+    if (!cards.length) return;
+
+    const isCompact = () => window.matchMedia("(max-width: 1023px)").matches;
+    const prefersReducedMotion = () =>
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const activate = (target: HTMLElement) => {
+      cards.forEach((c) => {
+        const active = c === target;
+        c.dataset.active = active ? "true" : "false";
+        c.querySelector(".doc-collapsed")?.setAttribute(
+          "aria-expanded",
+          active ? "true" : "false",
+        );
+      });
+
+      // Mobile / tablet: the active card jumps to the top, so keep it in view
+      if (isCompact()) {
+        requestAnimationFrame(() => {
+          target.scrollIntoView({
+            behavior: prefersReducedMotion() ? "auto" : "smooth",
+            block: "nearest",
+          });
+        });
+      }
+    };
+
+    cards.forEach((card) => {
+      if (card.dataset.bound) return; // avoid duplicate listeners
+      card.dataset.bound = "1";
+
+      card.addEventListener("click", (e) => {
+        if (card.dataset.active === "true") return;
+        if ((e.target as HTMLElement).closest("a")) return;
+        activate(card);
+      });
+
+      card.querySelector(".doc-collapsed")?.addEventListener("keydown", (e) => {
+        const key = (e as KeyboardEvent).key;
+        if (key === "Enter" || key === " ") {
+          e.preventDefault();
+          activate(card);
+        }
+      });
+    });
+  }
+
+  // Works with or without Astro view transitions
+  document.addEventListener("astro:page-load", initDoctorsShowcase);
+  if (document.readyState !== "loading") {
+    initDoctorsShowcase();
+  } else {
+    document.addEventListener("DOMContentLoaded", initDoctorsShowcase);
+  }
+</script>

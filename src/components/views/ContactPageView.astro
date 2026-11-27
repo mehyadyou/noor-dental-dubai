@@ -1,0 +1,58 @@
+---
+import { translations, type Locale } from '../../i18n/translations';
+import PageHero from '../layout/PageHero.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translations[locale];
+const isAr = locale === 'ar';
+---
+
+<PageHero
+  eyebrow={t.booking.eyebrow}
+  titleBold={isAr ? 'تواصل معنا' : 'Visit Our'}
+  titleLight={isAr ? 'في جميرا 1، دبي.' : 'Jumeirah 1 Studio.'}
+  subtitle={t.booking.subtitle}
+/>
+
+<!-- Quick Location, Valet & Hours Strip -->
+<section class="py-12 bg-brand-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-5">
+    <div class="rounded-2xl bg-[#F4F7FB] p-6 border border-black/[0.05] space-y-2">
+      <div class="text-xs font-bold uppercase tracking-wider text-[#02349B]">{t.footer.contactTitle}</div>
+      <p class="text-sm font-medium text-ink">{t.footer.address}</p>
+      <a
+        href="https://maps.google.com/?q=Al+Wasl+Road+Jumeirah+1+Dubai"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#02349B]"
+      >
+        <span>{t.footer.mapLabel}</span>
+        <svg class="w-3.5 h-3.5 rtl:-scale-x-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
+        </svg>
+      </a>
+    </div>
+
+    <div class="rounded-2xl bg-[#F4F7FB] p-6 border border-black/[0.05] space-y-2">
+      <div class="text-xs font-bold uppercase tracking-wider text-[#02349B]">
+        {isAr ? 'ساعات العمل' : 'Extended Dubai Hours'}
+      </div>
+      <p class="text-sm font-medium text-ink">{t.footer.hoursLabel}</p>
+      <p class="text-xs text-ink-muted">{t.footer.valetLabel}</p>
+    </div>
+
+    <div class="rounded-2xl bg-[#F4F7FB] p-6 border border-black/[0.05] space-y-2">
+      <div class="text-xs font-bold uppercase tracking-wider text-[#02349B]">
+        {isAr ? 'الخط المباشر' : 'Direct Concierge'}
+      </div>
+      <a href="tel:+97143889400" dir="ltr" class="block text-lg font-bold text-ink">{t.footer.phone}</a>
+      <a href="https://wa.me/97143889400" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-[#02349B]">
+        WhatsApp Concierge ↗
+      </a>
+    </div>
+  </div>
+</section>

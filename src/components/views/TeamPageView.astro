@@ -1,0 +1,90 @@
+---
+import { translations, type Locale } from '../../i18n/translations';
+import { doctorsData, localizedHref } from '../../data/clinicData';
+import PageHero from '../layout/PageHero.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translations[locale];
+const isAr = locale === 'ar';
+---
+
+<PageHero
+  eyebrow={t.doctors.eyebrow}
+  titleBold={t.doctors.titleBold}
+  titleLight={t.doctors.titleLight}
+  subtitle={isAr
+    ? 'كل حالة تُخطط وتُنفذ مباشرة من قبل مجلسنا الاستشاري المرخص من هيئة الصحة بدبي.'
+    : 'Every smile is planned and delivered directly by our DHA-licensed senior specialists—never handed off to junior associates.'}
+/>
+
+<section class="py-16 lg:py-24 bg-[#F8FAFC]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    {
+      doctorsData.map((doc) => {
+        const d = doc[locale];
+        const profileHref = localizedHref(locale, `/team/${doc.slug}`);
+        const waHref = `https://wa.me/97143889400?text=${encodeURIComponent(d.whatsappText)}`;
+        return (
+          <article class="bg-brand-white rounded-[28px] p-6 sm:p-8 lg:p-10 border border-black/[0.06] grid md:grid-cols-12 gap-8 items-center">
+            <a href={profileHref} class="md:col-span-4 aspect-[4/4.5] rounded-[22px] overflow-hidden bg-[#EAEFF5] block group">
+              <img src={doc.image} alt={d.name} class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500" loading="lazy" />
+            </a>
+
+            <div class="md:col-span-8 space-y-5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center px-3.5 py-1 rounded-full text-[11px] font-bold tracking-[0.12em] uppercase bg-[#02349B]/10 text-[#02349B]">
+                  {d.badge}
+                </span>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-medium bg-[#F4F7FB] text-ink-muted">
+                  {doc.dhaLicense}
+                </span>
+              </div>
+
+              <div>
+                <a href={profileHref} class="hover:text-[#02349B] transition-colors inline-block">
+                  <h2 class="text-2xl sm:text-3xl font-bold text-ink hover:text-[#02349B] transition-colors">{d.name}</h2>
+                </a>
+                <p class="text-sm font-medium text-ink-muted mt-1">{d.credentials}</p>
+              </div>
+
+              <p class="text-base sm:text-lg text-ink leading-relaxed">{d.quote}</p>
+
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                {d.languages.map((lang) => (
+                  <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#F4F7FB] border border-black/[0.06] text-ink">
+                    {lang}
+                  </span>
+                ))}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a
+                  href={profileHref}
+                  class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold bg-[#02349B] text-brand-white hover:bg-[#001B52] transition-colors"
+                >
+                  <span>{isAr ? 'عرض الملف الشخصي والخبرات' : 'View Full Profile'}</span>
+                  <svg class="w-4 h-4 rtl:-scale-x-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
+                  </svg>
+                </a>
+
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-xs sm:text-sm font-semibold bg-[#F4F7FB] border border-black/[0.08] text-ink hover:border-[#02349B] hover:text-[#02349B] transition-colors"
+                >
+                  <span>{d.ctaLabel}</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+</section>

@@ -1,0 +1,97 @@
+---
+import { translations, type Locale } from '../../i18n/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translations[locale];
+---
+
+<header class="sticky top-0 z-50 bg-brand-white/92 backdrop-blur-md border-b border-brand-navy/8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      <!-- Brand Logo -->
+      <a href={locale === 'ar' ? '/ar' : '/'} class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-brand-navy flex items-center justify-center shadow-sm group-hover:bg-brand-deep transition-colors">
+          <svg class="w-5 h-5 text-brand-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4C8.5 4 6 6.3 6 9.5c0 2.1.8 4.6 1.5 7.4.5 2 1.2 4.1 2.2 4.1.9 0 1.4-2.1 2.3-2.1s1.4 2.1 2.3 2.1c1 0 1.7-2.1 2.2-4.1.7-2.8 1.5-5.3 1.5-7.4C18 6.3 15.5 4 12 4z" />
+          </svg>
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="text-lg font-bold tracking-tight text-brand-navy">{t.nav.brand}</span>
+          <span class="text-[10px] font-bold tracking-[0.22em] text-brand-blue mt-1">{t.nav.brandSub}</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-navy-muted">
+        <a href="#treatments" class="hover:text-brand-blue transition-colors">{t.nav.treatments}</a>
+        <a href="#cases" class="hover:text-brand-blue transition-colors">{t.nav.cases}</a>
+        <a href="#technology" class="hover:text-brand-blue transition-colors">{t.nav.technology}</a>
+        <a href="#doctors" class="hover:text-brand-blue transition-colors">{t.nav.doctors}</a>
+        <a href="#reviews" class="hover:text-brand-blue transition-colors">{t.nav.reviews}</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-3">
+        <a
+          href={t.nav.langHref}
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border border-brand-navy/15 text-brand-navy hover:border-brand-blue hover:text-brand-blue transition-colors"
+        >
+          <svg class="w-3.5 h-3.5 text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <span>{t.nav.langSwitch}</span>
+        </a>
+
+        <a
+          href="#booking"
+          class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-semibold bg-brand-blue text-brand-white hover:bg-brand-deep transition-colors shadow-sm shadow-brand-blue/25"
+        >
+          {t.nav.book}
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle menu"
+          class="lg:hidden p-2 rounded-lg text-brand-navy hover:bg-surface-ice transition-colors"
+        >
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown -->
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-brand-navy/8 bg-brand-white px-4 py-4 space-y-3">
+    <a href="#treatments" class="block py-2 text-sm font-medium text-brand-navy hover:text-brand-blue">{t.nav.treatments}</a>
+    <a href="#cases" class="block py-2 text-sm font-medium text-brand-navy hover:text-brand-blue">{t.nav.cases}</a>
+    <a href="#technology" class="block py-2 text-sm font-medium text-brand-navy hover:text-brand-blue">{t.nav.technology}</a>
+    <a href="#doctors" class="block py-2 text-sm font-medium text-brand-navy hover:text-brand-blue">{t.nav.doctors}</a>
+    <a href="#reviews" class="block py-2 text-sm font-medium text-brand-navy hover:text-brand-blue">{t.nav.reviews}</a>
+    <a
+      href="#booking"
+      class="block w-full text-center py-3 rounded-xl text-sm font-semibold bg-brand-blue text-brand-white hover:bg-brand-deep"
+    >
+      {t.nav.book}
+    </a>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    menu?.classList.toggle('hidden');
+  });
+  menu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => menu.classList.add('hidden'));
+  });
+</script>

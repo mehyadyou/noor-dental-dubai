@@ -1,0 +1,260 @@
+---
+import { doctorsData, treatmentsData, localizedHref, type DoctorProfile } from '../../data/clinicData';
+import type { Locale } from '../../i18n/translations';
+
+interface Props {
+  locale: Locale;
+  doctor: DoctorProfile;
+}
+
+const { locale, doctor } = Astro.props;
+const isAr = locale === 'ar';
+const d = doctor[locale];
+const waHref = `https://wa.me/97143889400?text=${encodeURIComponent(d.whatsappText)}`;
+
+const relatedTreatments = treatmentsData.filter((t) => doctor.relatedTreatmentSlugs.includes(t.slug));
+const otherDoctors = doctorsData.filter((doc) => doc.slug !== doctor.slug);
+---
+
+<!-- Hero Overview (Matches TreatmentDetailView Swiss-Editorial White Style) -->
+<section class="bg-brand-white pt-12 pb-16 lg:pt-16 lg:pb-24 border-b border-black/[0.06]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <a
+      href={localizedHref(locale, '/team')}
+      class="inline-flex items-center gap-2 text-xs font-semibold text-ink-muted hover:text-[#02349B] transition-colors mb-8"
+    >
+      <svg class="w-3.5 h-3.5 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6" />
+      </svg>
+      <span>{isAr ? 'العودة إلى الفريق الطبي' : 'Back to Our Specialists'}</span>
+    </a>
+
+    <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <!-- Core Info -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="px-3.5 py-1 rounded-full text-xs font-semibold bg-[#02349B]/10 text-[#02349B]">
+            {d.badge}
+          </span>
+          <span class="px-3 py-1 rounded-full text-xs font-medium bg-[#F4F7FB] text-ink-muted border border-black/[0.05]">
+            {doctor.dhaLicense}
+          </span>
+        </div>
+
+        <div>
+          <h1 class="text-3xl sm:text-5xl font-bold text-ink tracking-tight leading-[1.1]">{d.name}</h1>
+          <p class="text-sm sm:text-base font-medium text-ink-muted mt-2">{d.credentials}</p>
+        </div>
+
+        <p class="text-base sm:text-lg text-ink leading-relaxed border-s-2 border-[#02349B] ps-4">
+          {d.quote}
+        </p>
+
+        <!-- Languages -->
+        <div class="flex flex-wrap items-center gap-2">
+          {
+            d.languages.map((lang) => (
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#F4F7FB] border border-black/[0.06] text-ink">
+                {lang}
+              </span>
+            ))
+          }
+        </div>
+
+        <!-- Experience & Consultation Box (Matches TreatmentDetailView CTA Card) -->
+        <div class="rounded-2xl bg-[#F4F7FB] border border-black/[0.05] p-5 flex flex-wrap items-center justify-between gap-5">
+          <div class="flex flex-wrap items-center gap-6">
+            <div>
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                {isAr ? 'الخبرة السريرية' : 'Experience'}
+              </div>
+              <div class="text-lg font-bold text-ink mt-0.5">{d.experience}</div>
+            </div>
+            <div class="h-8 w-px bg-black/[0.08] hidden sm:block"></div>
+            <div>
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                {isAr ? 'الحالات المنجزة' : 'Completed Cases'}
+              </div>
+              <div class="text-lg font-bold text-[#02349B] mt-0.5">{d.casesCount}</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-[#02349B] text-brand-white hover:bg-[#001B52] transition-colors"
+            >
+              <span>{d.ctaLabel}</span>
+              <svg class="w-4 h-4 rtl:-scale-x-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Portrait -->
+      <div class="lg:col-span-5">
+        <div class="aspect-[4/4.5] rounded-[28px] overflow-hidden bg-[#EAEFF5] border border-black/[0.05]">
+          <img src={doctor.image} alt={d.name} class="w-full h-full object-cover object-top" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Bio, Philosophy & Education -->
+<section class="py-16 lg:py-24 bg-[#F8FAFC]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12">
+    <!-- Left: Biography & Philosophy -->
+    <div class="lg:col-span-7 space-y-6">
+      <div class="bg-brand-white rounded-[26px] p-7 sm:p-9 border border-black/[0.06] space-y-5">
+        <div class="inline-flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#02349B]"></span>
+          <span class="text-xs font-semibold tracking-[0.18em] uppercase text-ink-muted">
+            {isAr ? 'السيرة المهنية' : 'CLINICAL BIOGRAPHY'}
+          </span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+          {isAr ? 'الخبرة والمنهجية الطبية' : 'Approach & Background'}
+        </h2>
+        <div class="space-y-4 text-sm sm:text-base text-ink-muted leading-relaxed">
+          {d.bio.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+
+      <!-- Clean White / Cobalt-Accented Philosophy Card -->
+      <div class="bg-brand-white rounded-[26px] p-7 sm:p-8 border border-black/[0.06] space-y-3">
+        <div class="inline-flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#02349B]"></span>
+          <span class="text-xs font-semibold tracking-[0.18em] uppercase text-[#02349B]">
+            {isAr ? 'فلسفة العلاج' : 'CLINICAL PHILOSOPHY'}
+          </span>
+        </div>
+        <p class="text-base sm:text-lg font-medium leading-relaxed text-ink">
+          {d.philosophy}
+        </p>
+      </div>
+    </div>
+
+    <!-- Right: Education & Clinical Focus -->
+    <div class="lg:col-span-5 space-y-6">
+      <div class="bg-brand-white rounded-[26px] p-7 sm:p-8 border border-black/[0.06] space-y-5">
+        <div class="inline-flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#02349B]"></span>
+          <span class="text-xs font-semibold tracking-[0.18em] uppercase text-ink-muted">
+            {isAr ? 'المؤهلات والزمالات' : 'EDUCATION & FELLOWSHIPS'}
+          </span>
+        </div>
+        <div class="space-y-4">
+          {
+            d.education.map((edu) => (
+              <div class="pb-4 border-b border-black/[0.06] last:border-b-0 last:pb-0">
+                <span class="text-xs font-bold text-[#02349B]">{edu.year}</span>
+                <h3 class="text-sm sm:text-base font-bold text-ink mt-1">{edu.degree}</h3>
+                <p class="text-xs sm:text-sm text-ink-muted mt-0.5">{edu.institution}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="bg-brand-white rounded-[26px] p-7 sm:p-8 border border-black/[0.06] space-y-4">
+        <div class="inline-flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#02349B]"></span>
+          <span class="text-xs font-semibold tracking-[0.18em] uppercase text-ink-muted">
+            {isAr ? 'التخصصات الدقيقة' : 'CLINICAL FOCUS'}
+          </span>
+        </div>
+        <ul class="space-y-2.5">
+          {
+            d.clinicalFocus.map((item) => (
+              <li class="flex items-start gap-2.5 text-sm text-ink">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#02349B] mt-2 shrink-0" />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Related Treatments -->
+<section class="py-14 lg:py-20 bg-brand-white border-t border-black/[0.06]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#02349B]">
+          {isAr ? 'العلاجات المرتبطة' : 'SIGNATURE PROCEDURES'}
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink mt-1">
+          {isAr ? `إجراءات يشرف عليها ${d.name}` : `Treatments Led by ${d.name}`}
+        </h2>
+      </div>
+      <a
+        href={localizedHref(locale, '/treatments')}
+        class="text-xs sm:text-sm font-semibold text-[#02349B] hover:underline"
+      >
+        {isAr ? 'عرض جميع العلاجات' : 'Explore All Treatments'}
+      </a>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      {
+        relatedTreatments.map((t) => {
+          const td = t[locale];
+          return (
+            <a
+              href={localizedHref(locale, `/treatments/${t.slug}`)}
+              class="group rounded-[26px] bg-[#F8FAFC] border border-black/[0.06] p-5 sm:p-6 flex items-center gap-5 hover:border-[#02349B]/40 transition-colors"
+            >
+              <div class="w-24 h-24 rounded-2xl bg-brand-white border border-black/[0.05] overflow-hidden shrink-0 p-2">
+                <img src={t.image} alt={td.title} class="w-full h-full object-contain mix-blend-multiply" loading="lazy" />
+              </div>
+              <div class="space-y-1.5">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#02349B]">{td.tag}</span>
+                <h3 class="text-lg font-bold text-ink group-hover:text-[#02349B] transition-colors">{td.title}</h3>
+                <p class="text-xs text-ink-muted line-clamp-2">{td.subtitle}</p>
+              </div>
+            </a>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Other Specialists -->
+<section class="py-12 lg:py-16 bg-[#F8FAFC] border-t border-black/[0.06]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <h2 class="text-xl sm:text-2xl font-bold text-ink">
+      {isAr ? 'أطباء آخرون في عيادة نور' : 'Meet Other Specialists'}
+    </h2>
+    <div class="grid sm:grid-cols-2 gap-5">
+      {
+        otherDoctors.map((doc) => {
+          const od = doc[locale];
+          return (
+            <a
+              href={localizedHref(locale, `/team/${doc.slug}`)}
+              class="group flex items-center gap-4 bg-brand-white rounded-2xl p-4 border border-black/[0.06] hover:border-[#02349B]/40 transition-colors"
+            >
+              <div class="w-16 h-16 rounded-xl overflow-hidden bg-[#EAEFF5] shrink-0">
+                <img src={doc.image} alt={od.name} class="w-full h-full object-cover object-top" loading="lazy" />
+              </div>
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-[#02349B]">{od.badge}</span>
+                <h3 class="text-base font-bold text-ink group-hover:text-[#02349B] transition-colors">{od.name}</h3>
+                <p class="text-xs text-ink-muted">{od.credentials}</p>
+              </div>
+            </a>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

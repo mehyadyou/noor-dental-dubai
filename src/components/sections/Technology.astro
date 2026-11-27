@@ -1,0 +1,150 @@
+---
+import { translations, type Locale } from '../../i18n/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translations[locale];
+---
+
+<section id="technology" class="py-16 lg:py-24 bg-brand-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Rounded Deep Navy Architectural Container -->
+    <div class="rounded-[28px] sm:rounded-[34px] bg-brand-navy text-brand-white p-7 sm:p-12 lg:p-16 clinic-shadow">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <!-- Left Column: Header + Interactive Hairline List -->
+        <div class="lg:col-span-6 space-y-8">
+          <div>
+            <div class="inline-flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span>
+              <span class="text-xs font-semibold tracking-[0.18em] uppercase text-brand-white/60">
+                {t.technology.eyebrow}
+              </span>
+            </div>
+
+            <h2 class="text-3xl sm:text-4xl lg:text-[2.65rem] tracking-tight mt-3 leading-[1.15]">
+              <span class="font-semibold text-brand-white">{t.technology.titleBold}</span>{' '}
+              <span class="font-light text-brand-white/75">{t.technology.titleLight}</span>
+            </h2>
+          </div>
+
+          <div class="divide-y divide-brand-white/10 border-y border-brand-white/10">
+            {
+              t.technology.features.map((f, idx) => (
+                <button
+                  type="button"
+                  data-exp-tab={idx}
+                  data-exp-badge={f.badge}
+                  aria-expanded={idx === 0 ? 'true' : 'false'}
+                  class="exp-tab-btn relative w-full text-start py-5 ps-5 pe-2 transition-colors cursor-pointer group"
+                >
+                  <!-- Vertical Active Blue Bar -->
+                  <span
+                    class:list={[
+                      'exp-bar absolute top-4 bottom-4 start-0 w-[3px] rounded-full bg-brand-blue transition-opacity duration-300',
+                      idx === 0 ? 'opacity-100' : 'opacity-0',
+                    ]}
+                  ></span>
+
+                  <div class="flex items-baseline gap-4">
+                    <span
+                      class:list={[
+                        'exp-code text-sm font-medium tabular-nums transition-colors',
+                        idx === 0 ? 'text-brand-blue' : 'text-brand-white/35 group-hover:text-brand-white/60',
+                      ]}
+                    >
+                      {f.code}
+                    </span>
+
+                    <div class="flex-1">
+                      <div
+                        class:list={[
+                          'exp-title text-lg sm:text-xl font-medium tracking-tight transition-colors',
+                          idx === 0 ? 'text-brand-white' : 'text-brand-white/55 group-hover:text-brand-white/85',
+                        ]}
+                      >
+                        {f.title}
+                      </div>
+
+                      <p
+                        class:list={[
+                          'exp-desc text-sm text-brand-white/65 leading-relaxed mt-2 max-w-md',
+                          idx !== 0 && 'hidden',
+                        ]}
+                      >
+                        {f.desc}
+                      </p>
+                    </div>
+                  </div>
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Right Column: Crossfading Visual Stage -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-[22px] sm:rounded-[26px] overflow-hidden bg-[#041829] aspect-[4/3.6] sm:aspect-[4/3.4]">
+            {
+              t.technology.features.map((f, idx) => (
+                <img
+                  src={f.image}
+                  alt={f.title}
+                  data-exp-img={idx}
+                  class:list={[
+                    'exp-stage-img absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500',
+                    idx === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none',
+                  ]}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                />
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const tabs = document.querySelectorAll<HTMLButtonElement>('.exp-tab-btn');
+    const imgs = document.querySelectorAll<HTMLImageElement>('.exp-stage-img');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-exp-tab');
+
+        tabs.forEach((btn) => {
+          const active = btn.getAttribute('data-exp-tab') === target;
+          btn.setAttribute('aria-expanded', active ? 'true' : 'false');
+
+          const bar = btn.querySelector('.exp-bar');
+          const code = btn.querySelector('.exp-code');
+          const title = btn.querySelector('.exp-title');
+          const desc = btn.querySelector('.exp-desc');
+
+          bar?.classList.toggle('opacity-100', active);
+          bar?.classList.toggle('opacity-0', !active);
+
+          code?.classList.toggle('text-brand-blue', active);
+          code?.classList.toggle('text-brand-white/35', !active);
+
+          title?.classList.toggle('text-brand-white', active);
+          title?.classList.toggle('text-brand-white/55', !active);
+
+          desc?.classList.toggle('hidden', !active);
+        });
+
+        imgs.forEach((img) => {
+          const active = img.getAttribute('data-exp-img') === target;
+          img.classList.toggle('opacity-100', active);
+          img.classList.toggle('opacity-0', !active);
+          img.classList.toggle('pointer-events-none', !active);
+        });
+      });
+    });
+  });
+</script>

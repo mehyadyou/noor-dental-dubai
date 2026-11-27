@@ -1,0 +1,63 @@
+---
+import { translations, type Locale } from '../../i18n/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translations[locale];
+---
+
+<div
+  id="clinic-preloader"
+  aria-hidden="true"
+  class="fixed inset-0 z-[100] hidden items-center justify-center select-none"
+  style="background: radial-gradient(circle at center, #02349B 0%, #001B52 72%);"
+>
+  <div class="flex flex-col items-center gap-5">
+    <div class="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center preloader-logo">
+      <img src="/images/logo/logo-white.svg" alt={t.nav.brand} class="w-full h-full object-contain" />
+    </div>
+
+    <div class="flex items-baseline gap-2 text-brand-white">
+      <span class="text-sm sm:text-base font-medium tracking-tight">{t.nav.brand}</span>
+      <span class="text-[9px] sm:text-[10px] font-medium tracking-[0.26em] text-brand-white/60 uppercase">
+        {t.nav.brandSub}
+      </span>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    if (window.__noorPreloaded) return;
+    window.__noorPreloaded = true;
+
+    var KEY = 'noor_dental_last_visit';
+    var AWAY_MS = 30 * 60 * 1000;
+    var now = Date.now();
+    var last = Number(localStorage.getItem(KEY) || '0');
+    var shouldShow = !last || (now - last) > AWAY_MS;
+    localStorage.setItem(KEY, String(now));
+    if (!shouldShow) return;
+
+    var el = document.getElementById('clinic-preloader');
+    if (!el) return;
+
+    el.classList.remove('hidden');
+    el.classList.add('flex');
+    document.documentElement.style.overflow = 'hidden';
+
+    setTimeout(function () {
+      el.style.transition = 'transform 650ms cubic-bezier(0.77, 0, 0.175, 1), opacity 500ms ease';
+      el.style.transform = 'translateY(-100%)';
+      el.style.opacity = '0.96';
+      setTimeout(function () {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+        document.documentElement.style.overflow = '';
+      }, 680);
+    }, 950);
+  })();
+</script>

@@ -1,0 +1,102 @@
+---
+import { translations, type Locale } from '../../i18n/translations';
+import { localizedHref } from '../../data/clinicData';
+
+interface Props {
+  locale: Locale;
+  currentPath?: string;
+}
+
+const { locale, currentPath = '/' } = Astro.props;
+const t = translations[locale];
+const switchTarget = locale === 'ar' ? currentPath : localizedHref('ar', currentPath);
+
+const links = [
+  { label: t.nav.treatments, href: localizedHref(locale, '/treatments') },
+  { label: t.nav.cases, href: localizedHref(locale, '/results') },
+  { label: t.nav.doctors, href: localizedHref(locale, '/team') },
+  { label: locale === 'ar' ? 'عن العيادة' : 'About', href: localizedHref(locale, '/about') },
+  { label: locale === 'ar' ? 'المجلة' : 'Journal', href: localizedHref(locale, '/journal') },
+  { label: t.nav.contact, href: localizedHref(locale, '/contact') },
+];
+---
+
+<header class="sticky top-0 z-40 bg-brand-white/92 backdrop-blur-md border-b border-black/[0.06]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between gap-4">
+    <!-- Brand -->
+    <a href={localizedHref(locale, '/')} class="inline-flex items-center gap-2.5 shrink-0">
+      <img src="/images/logo/logo.svg" alt={t.nav.brand} class="w-7 h-7 object-contain opacity-90" />
+      <div class="leading-none">
+        <span class="block text-sm sm:text-base font-bold tracking-tight text-ink">{t.nav.brand}</span>
+        <span class="block text-[9px] font-semibold tracking-[0.22em] text-[#02349B] uppercase mt-0.5">{t.nav.brandSub}</span>
+      </div>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden lg:flex items-center gap-7">
+      {
+        links.map((item) => {
+          const isActive = currentPath !== '/' && item.href.endsWith(currentPath);
+          return (
+            <a
+              href={item.href}
+              class:list={[
+                'text-sm font-medium transition-colors',
+                isActive ? 'text-[#02349B] font-semibold' : 'text-ink-muted hover:text-[#02349B]',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-2.5">
+      <a
+        href={switchTarget}
+        class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-full text-xs font-medium border border-black/15 text-ink hover:border-[#02349B] hover:text-[#02349B] transition-colors"
+      >
+        {t.nav.langSwitch}
+      </a>
+
+      <a
+        href={localizedHref(locale, '/contact')}
+        class="hidden sm:inline-flex items-center justify-center h-10 px-5 rounded-full text-xs font-semibold bg-[#02349B] text-brand-white hover:bg-[#001B52] transition-colors"
+      >
+        {t.nav.book}
+      </a>
+
+      <button
+        id="sub-menu-btn"
+        type="button"
+        aria-label="Toggle menu"
+        class="lg:hidden w-9 h-9 rounded-full bg-brand-navy text-brand-white flex items-center justify-center cursor-pointer"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" d="M5 9.5h14M5 14.5h14" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown -->
+  <div id="sub-menu" class="hidden lg:hidden border-t border-black/[0.06] bg-brand-white px-4 py-3 space-y-1">
+    {
+      links.map((item) => (
+        <a href={item.href} class="block px-3 py-2 rounded-xl text-sm font-medium text-ink hover:bg-[#F4F7FB]">
+          {item.label}
+        </a>
+      ))
+    }
+  </div>
+</header>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const btn = document.getElementById('sub-menu-btn');
+    const menu = document.getElementById('sub-menu');
+    btn?.addEventListener('click', () => menu?.classList.toggle('hidden'));
+  });
+</script>

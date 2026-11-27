@@ -1,0 +1,93 @@
+---
+import type { Locale } from '../../i18n/translations';
+import PageHero from '../layout/PageHero.astro';
+import Technology from '../sections/Technology.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isAr = locale === 'ar';
+
+const itinerary = isAr
+  ? [
+      { day: 'قبل السفر', title: 'تقييم مبدئي عبر واتساب', desc: 'أرسل صوراً لابتسامتك واحصل على خطة زمنية وتقدير واضح قبل حجز رحلتك.' },
+      { day: 'اليوم 01', title: 'المسح الرقمي 3D وتجربة الابتسامة', desc: 'استقبال خاص في جميرا 1، مسح iTero® 5D، واعتماد الشكل النهائي للأسنان.' },
+      { day: 'الأيام 02–04', title: 'التصنيع السويسري وإقامتك في دبي', desc: 'يقوم مختبرنا بتشكيل العدسات بينما تستمتع بإقامتك في دبي براحة تامة.' },
+      { day: 'اليوم 05', title: 'التثبيت النهائي وشهادة الضمان', desc: 'تثبيت دقيق بدون ألم مع تسليم شهادة الضمان السريري لمدة 10 سنوات.' },
+    ]
+  : [
+      { day: 'Pre-Arrival', title: 'WhatsApp Smile Assessment', desc: 'Send photos remotely and receive your exact clinical plan and transparent quote before booking flights.' },
+      { day: 'Day 01', title: '3D Scan & Live Smile Preview', desc: 'Zero-wait arrival in Jumeirah 1, iTero® 5D scan, and physical mock-up approval.' },
+      { day: 'Days 02–04', title: 'Swiss Lab Crafting & Enjoy Dubai', desc: 'Our master ceramist hand-layers your porcelain veneers while you enjoy your stay.' },
+      { day: 'Day 05', title: 'Final Bonding & 10-Year Warranty', desc: 'Precision bonding, final polish, and warranty registration—ready to fly home.' },
+    ];
+---
+
+<PageHero
+  eyebrow={isAr ? 'عن عيادة نور' : 'ABOUT NOOR DENTAL'}
+  titleBold={isAr ? 'خصوصية تامة،' : 'Boutique Sanctuary,'}
+  titleLight={isAr ? 'ومعايير طبية عالمية.' : 'Hospital-Grade Precision.'}
+  subtitle={isAr
+    ? 'في فيلا خاصة بجميرا 1، نجمع بين تعقيم المستشفيات السويسري وهدوء صالات الضيافة الخاصة.'
+    : 'Housed in a private architectural villa in Jumeirah 1, Noor Dental Studio replaces clinical anxiety with calm hospitality and DHA-certified excellence.'}
+/>
+
+<!-- Clinic Standards & Gallery -->
+<section class="py-16 lg:py-24 bg-[#F8FAFC]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+    <div class="lg:col-span-6 space-y-5">
+      <div class="text-xs font-bold uppercase tracking-wider text-[#02349B]">
+        {isAr ? 'ترخيص هيئة الصحة بدبي #892104-DXB' : 'DHA Facility License #892104-DXB'}
+      </div>
+      <h2 class="text-2xl sm:text-4xl font-bold text-ink tracking-tight">
+        {isAr ? 'بروتوكولات تعقيم سويسرية وألمانية 100%' : '100% Swiss & German Sterilization Standards'}
+      </h2>
+      <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
+        {isAr
+          ? 'تخضع كل غرفة علاج لتعقيم آلي من الفئة B الأوروبية، مع استخدام فلاتر هواء طبية HEPA ومواد معتمدة حيوياً من سويسرا وألمانيا.'
+          : 'Every private suite operates under European Class-B autoclave sterilization, medical-grade HEPA air filtration, and 100% traceable Swiss & German biomaterials.'}
+      </p>
+    </div>
+
+    <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+      <div class="rounded-2xl overflow-hidden aspect-[4/4.4]">
+        <img src="/images/Modern_villa_exterior_architecture_e7475b6c.jpg" alt="Noor Dental Studio Jumeirah 1 Villa" class="w-full h-full object-cover" loading="lazy" />
+      </div>
+      <div class="rounded-2xl overflow-hidden aspect-[4/4.4]">
+        <img src="/images/Dental_sterilization_suite_interior_324b79c5.jpg" alt="Swiss Class-B Sterilization Suite" class="w-full h-full object-cover" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Dubai Dental Tourism 5-Day Concierge -->
+<section class="py-16 lg:py-24 bg-brand-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-12">
+      <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#02349B]">
+        {isAr ? 'السياحة العلاجية في دبي' : 'DENTAL TOURISM CONCIERGE'}
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-bold text-ink mt-2 tracking-tight">
+        {isAr ? 'برنامج الـ 5 أيام للمراجعين من خارج دبي' : 'Seamless 5-Day Fly-In Smile Itinerary'}
+      </h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {
+        itinerary.map((item) => (
+          <div class="rounded-3xl bg-[#F4F7FB] p-6 border border-black/[0.05] space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-[#02349B] text-brand-white text-xs font-semibold">
+              {item.day}
+            </span>
+            <h3 class="text-lg font-bold text-ink">{item.title}</h3>
+            <p class="text-sm text-ink-muted leading-relaxed">{item.desc}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<Technology locale={locale} />

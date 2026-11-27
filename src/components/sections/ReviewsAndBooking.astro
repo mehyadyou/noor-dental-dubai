@@ -1,0 +1,806 @@
+---
+import { translations, type Locale } from "../../i18n/translations";
+import Faq from "./Faq.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translations[locale];
+const firstRev = t.reviews.items[0];
+const totalRevs = String(t.reviews.items.length).padStart(2, "0");
+---
+
+<section id="reviews" class="py-20 lg:py-28 bg-brand-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Top Hairline Editorial Header -->
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-10 lg:mb-14 border-b border-black/[0.08]">
+      <div class="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.18em] uppercase">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#02349B]"></span>
+        <span class="text-ink-muted">{t.reviews.eyebrow}</span>
+        <span class="text-black/15">|</span>
+        <span class="text-ink">{t.reviews.eyebrowSub}</span>
+      </div>
+
+      <div class="inline-flex items-center gap-2 text-xs font-medium text-ink">
+        <svg
+          class="w-3.5 h-3.5 text-ink-muted fill-current"
+          viewBox="0 0 20 20"
+        >
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+        <span>{t.reviews.googleBadge}</span>
+        <svg
+          class="w-3.5 h-3.5 text-ink-muted rtl:-scale-x-100"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M7 17L17 7M9 7h8v8"
+          />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Main Editorial Story Split (Side-by-side from Tablet md: 768px+ upward) -->
+    <div
+      id="rev-carousel"
+      data-stories={JSON.stringify(t.reviews.items)}
+      data-label-watch={t.reviews.storyTag}
+      data-label-pause={t.reviews.storyPlaying}
+      class="grid md:grid-cols-12 gap-8 md:gap-10 lg:gap-16 items-center"
+    >
+      <!-- Left Portrait / Video Stage with Bottom-Start Bento-Notch -->
+      <div class="md:col-span-5">
+        <div class="relative aspect-[4/4.2] max-w-md mx-auto md:max-w-none">
+          <div
+            id="rev-media-box"
+            class="absolute inset-0 rounded-[26px] overflow-hidden bg-[#F5F7FA] cursor-pointer"
+          >
+            <video
+              id="rev-video"
+              src={firstRev.video}
+              poster={firstRev.image}
+              preload="metadata"
+              playsinline
+              class="w-full h-full object-cover object-[center_35%] transition-opacity duration-200"
+            ></video>
+          </div>
+
+          <!-- Bottom-Start White Bento-Notch (Interactive Play / Pause Story Trigger) -->
+          <button
+            id="rev-play-btn"
+            type="button"
+            aria-label={t.reviews.storyTag}
+            class="rev-notch absolute bottom-0 start-0 z-20 flex items-center bg-brand-white pt-3 pe-5 pb-2.5 ps-2 cursor-pointer group"
+          >
+            <!-- Smooth Concave Top-Start Fillet -->
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 28 30"
+              class="w-7 h-[30px] absolute -top-7 start-0 pointer-events-none text-brand-white rtl:-scale-x-100"
+              fill="currentColor"
+            >
+              <path d="M0 0 L0 30 L28 30 L28 28 A28 28 0 0 1 0 0 Z" />
+            </svg>
+
+            <!-- Tangent C1 Circular S-Curve End Bridge -->
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 56 56"
+              preserveAspectRatio="none"
+              class="w-11 h-full absolute bottom-0 -end-[42px] pointer-events-none text-brand-white rtl:-scale-x-100"
+              fill="currentColor"
+            >
+              <path d="M2 0 A26 28 0 0 1 28 28 A26 28 0 0 0 56 56 L0 56 L0 0 Z" />
+            </svg>
+
+            <div class="inline-flex items-center gap-2.5 text-xs font-medium text-ink group-hover:text-[#02349B] transition-colors">
+              <!-- Play Icon -->
+              <svg
+                id="rev-icon-play"
+                class="w-3.5 h-3.5 text-brand-navy group-hover:text-[#02349B] fill-current rtl:rotate-180 transition-colors"
+                viewBox="0 0 16 16"
+              >
+                <path d="M4 2.8a.6.6 0 0 1 .9-.52l8.4 5.2a.6.6 0 0 1 0 1.04l-8.4 5.2A.6.6 0 0 1 4 13.2V2.8z" />
+              </svg>
+              <!-- Pause Icon -->
+              <svg
+                id="rev-icon-pause"
+                class="hidden w-3.5 h-3.5 text-[#02349B] fill-current"
+                viewBox="0 0 16 16"
+              >
+                <rect x="3.5" y="2.5" width="3" height="11" rx="0.8" />
+                <rect x="9.5" y="2.5" width="3" height="11" rx="0.8" />
+              </svg>
+              <span id="rev-play-label">{t.reviews.storyTag}</span>
+              <span class="text-ink-muted">•</span>
+              <span id="rev-duration" class="text-ink-muted tabular-nums">
+                {firstRev.duration}
+              </span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Editorial Quote & Controls (Refined, breathable scale) -->
+      <div class="md:col-span-7 flex flex-col justify-between">
+        <blockquote
+          id="rev-quote"
+          class="text-xl sm:text-2xl md:text-[1.45rem] lg:text-[1.75rem] font-normal tracking-[-0.015em] leading-[1.5] text-ink transition-opacity duration-300"
+        >
+          {firstRev.text}
+        </blockquote>
+
+        <div class="mt-10 pt-6 border-t border-black/[0.08] flex items-center justify-between gap-4">
+          <div>
+            <div id="rev-name" class="text-base sm:text-lg font-bold text-ink">
+              {firstRev.name}
+            </div>
+            <div
+              id="rev-origin"
+              class="text-xs sm:text-sm text-ink-muted mt-0.5"
+            >
+              {firstRev.origin}
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span
+              id="rev-counter"
+              class="text-xs font-medium text-ink-muted tabular-nums"
+            >
+              01 / {totalRevs}
+            </span>
+
+            <div class="flex items-center gap-2">
+              <button
+                id="rev-prev"
+                type="button"
+                aria-label="Previous story"
+                class="w-9 h-9 rounded-full border border-black/15 text-ink flex items-center justify-center hover:border-[#02349B] hover:text-[#02349B] transition-colors cursor-pointer"
+              >
+                <svg
+                  class="w-4 h-4 rtl:rotate-180"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M15 19l-7-7 7-7"
+                  />
+                </svg>
+              </button>
+              <button
+                id="rev-next"
+                type="button"
+                aria-label="Next story"
+                class="w-9 h-9 rounded-full border border-black/15 text-ink flex items-center justify-center hover:border-[#02349B] hover:text-[#02349B] transition-colors cursor-pointer"
+              >
+                <svg
+                  class="w-4 h-4 rtl:rotate-180"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 5l7 7-7 7"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<Faq locale={locale} />
+
+<section id="booking" class="py-20 lg:py-28 bg-[#F4F7FB]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="max-w-2xl mb-12 lg:mb-14">
+      <div class="inline-flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#02349B]"></span>
+        <span class="text-xs font-semibold tracking-[0.18em] uppercase text-ink-muted">
+          {t.booking.eyebrow}
+        </span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] tracking-tight mt-2.5 leading-tight">
+        <span class="font-bold text-ink">{t.booking.titleBold}</span>{" "}
+        <span class="font-light text-ink-muted">{t.booking.titleLight}</span>
+      </h2>
+      <p class="text-sm sm:text-base text-ink-muted mt-3 leading-relaxed">
+        {t.booking.subtitle}
+      </p>
+    </div>
+
+    <!-- 3-Column Interactive Booking Bento (1-col Mobile, 2-col Tablet, 12-col Desktop) -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-6 items-stretch">
+      <!-- LEFT: Live Doctor & Visit Summary Card (Cobalt-to-Navy Gradient + Floating Avatar) -->
+      <div class="md:col-span-1 lg:col-span-4 pt-8">
+        <div
+          class="relative h-full rounded-[28px] p-7 pt-14 text-brand-white flex flex-col justify-between shadow-[0_20px_45px_rgba(2,52,155,0.18)]"
+          style="background: linear-gradient(155deg, #02349B 0%, #07253D 100%);"
+        >
+          <!-- Floating Circular Doctor Avatar -->
+          <div class="absolute -top-8 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 w-20 h-20 rounded-full p-1 bg-brand-white shadow-lg">
+            <img
+              id="bk-sum-avatar"
+              src={t.doctors.items[0].image}
+              alt={t.doctors.items[0].name}
+              class="w-full h-full rounded-full object-cover object-top"
+            />
+          </div>
+
+          <div class="text-center space-y-1.5 mt-2">
+            <h3 id="bk-sum-doc" class="text-lg font-bold tracking-tight">
+              {t.doctors.items[0].name}
+            </h3>
+            <p id="bk-sum-spec" class="text-xs text-brand-white/70">
+              {t.doctors.items[0].shortSpecialty}
+            </p>
+          </div>
+
+          <!-- White Floating Summary Pill (mirrors reference's Treatment History pill) -->
+          <div class="my-6 rounded-2xl bg-brand-white/12 backdrop-blur-md border border-brand-white/15 p-4 space-y-2">
+            <div class="text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-cyan">
+              {t.booking.summaryLabel}
+            </div>
+            <div
+              id="bk-sum-service"
+              class="text-sm font-semibold text-brand-white"
+            >
+              {t.treatments.items[0].title}
+            </div>
+            <div id="bk-sum-slot" class="text-xs text-brand-white/75">
+              {t.booking.days[0].day} {t.booking.days[0].num} •{" "}
+              {t.booking.times[1].label}
+            </div>
+          </div>
+
+          <!-- Two Clean Stats -->
+          <div class="grid grid-cols-2 gap-4 py-4 border-y border-brand-white/15 text-center">
+            <div>
+              <div class="text-lg font-bold">{t.booking.statLeftVal}</div>
+              <div class="text-[11px] text-brand-white/65 mt-0.5">
+                {t.booking.statLeftLbl}
+              </div>
+            </div>
+            <div class="border-s border-brand-white/15">
+              <div class="text-lg font-bold">{t.booking.statRightVal}</div>
+              <div class="text-[11px] text-brand-white/65 mt-0.5">
+                {t.booking.statRightLbl}
+              </div>
+            </div>
+          </div>
+
+          <!-- Single Primary Final Action Button -->
+          <div class="mt-6 space-y-2">
+            <button
+              id="bk-submit-btn"
+              type="button"
+              class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-full bg-brand-white text-brand-navy text-xs sm:text-sm font-semibold hover:bg-[#EAF2FF] transition-colors cursor-pointer shadow-sm"
+            >
+              <svg
+                class="w-4 h-4 text-[#02349B]"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+              >
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+              <span>{t.booking.form.submit}</span>
+            </button>
+            <p id="bk-error-hint" class="hidden text-[11px] text-brand-cyan text-center">
+              {t.booking.form.missingHint}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CENTER: Specialist, Day/Time Pills & Patient Details Card -->
+      <div class="md:col-span-1 lg:col-span-5 bg-brand-white rounded-[28px] p-6 sm:p-7 border border-black/[0.05] shadow-[0_12px_32px_rgba(7,37,61,0.04)] flex flex-col justify-between">
+        <form id="booking-form" class="space-y-6">
+          <!-- Step 1: Doctor Selector Pills -->
+          <div>
+            <div class="text-xs font-bold text-ink mb-3">
+              {t.booking.chooseDoctor}
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              {t.doctors.items.map((doc, idx) => (
+                <button
+                  type="button"
+                  data-bk-doc={idx}
+                  data-doc-name={doc.name}
+                  data-doc-spec={doc.shortSpecialty}
+                  data-doc-img={doc.image}
+                  class:list={[
+                    "bk-doc-btn flex flex-col items-center gap-1.5 p-2.5 rounded-2xl border text-center transition-all cursor-pointer",
+                    idx === 0
+                      ? "border-[#02349B] bg-[#02349B]/5"
+                      : "border-black/[0.07] bg-brand-white hover:border-[#02349B]/40",
+                  ]}
+                >
+                  <img
+                    src={doc.image}
+                    alt={doc.name}
+                    class="w-10 h-10 rounded-full object-cover object-top"
+                  />
+                  <span class="text-[11px] font-semibold text-ink line-clamp-1">
+                    {doc.name}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <!-- Step 2: Day Bar Pills (Inspired by Mon-Sun pill strip) & Time Slots -->
+          <div>
+            <div class="text-xs font-bold text-ink mb-3">
+              {t.booking.chooseDay}
+            </div>
+            <div class="grid grid-cols-6 gap-2 mb-3">
+              {t.booking.days.map((d, idx) => (
+                <button
+                  type="button"
+                  data-bk-day={`${d.day} ${d.num}`}
+                  class:list={[
+                    "bk-day-btn flex flex-col items-center justify-center py-2.5 rounded-2xl border transition-all cursor-pointer",
+                    idx === 0
+                      ? "bg-[#02349B] border-[#02349B] text-brand-white shadow-sm"
+                      : "bg-[#F4F7FB] border-transparent text-ink hover:border-[#02349B]/30",
+                  ]}
+                >
+                  <span class="text-[10px] font-medium opacity-80">
+                    {d.day}
+                  </span>
+                  <span class="text-xs font-bold mt-0.5 tabular-nums">
+                    {d.num}
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              {t.booking.times.map((slot, idx) => (
+                <button
+                  type="button"
+                  disabled={slot.booked}
+                  data-bk-time={slot.label}
+                  class:list={[
+                    "bk-time-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold border transition-all",
+                    slot.booked
+                      ? "opacity-40 line-through bg-[#F4F7FB] border-transparent text-ink-muted cursor-not-allowed"
+                      : idx === 1
+                        ? "bg-brand-navy border-brand-navy text-brand-white cursor-pointer"
+                        : "bg-brand-white border-black/10 text-ink hover:border-[#02349B] cursor-pointer",
+                  ]}
+                >
+                  {slot.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <!-- Patient Name & WhatsApp -->
+          <div class="grid sm:grid-cols-2 gap-3 pt-1">
+            <div>
+              <label
+                class="block text-[11px] font-bold text-ink mb-1.5"
+                for="b-name"
+              >
+                {t.booking.form.name}
+              </label>
+              <input
+                id="b-name"
+                type="text"
+                required
+                placeholder={t.booking.form.namePlaceholder}
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#F4F7FB] border border-black/[0.06] text-xs sm:text-sm text-ink focus:outline-none focus:bg-brand-white focus:border-[#02349B]"
+              />
+            </div>
+            <div>
+              <label
+                class="block text-[11px] font-bold text-ink mb-1.5"
+                for="b-phone"
+              >
+                {t.booking.form.phone}
+              </label>
+              <input
+                id="b-phone"
+                type="tel"
+                required
+                dir="ltr"
+                placeholder={t.booking.form.phonePlaceholder}
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#F4F7FB] border border-black/[0.06] text-xs sm:text-sm text-ink focus:outline-none focus:bg-brand-white focus:border-[#02349B]"
+              />
+            </div>
+          </div>
+        </form>
+
+        <div
+          id="booking-success"
+          class="hidden my-auto py-8 text-center space-y-3"
+        >
+          <div class="w-12 h-12 rounded-full bg-[#02349B]/10 text-[#02349B] flex items-center justify-center mx-auto">
+            <svg
+              class="w-6 h-6"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-ink">
+            {t.booking.form.successTitle}
+          </h3>
+          <p class="text-xs sm:text-sm text-ink-muted max-w-xs mx-auto leading-relaxed">
+            {t.booking.form.successMsg}
+          </p>
+        </div>
+      </div>
+
+      <!-- RIGHT: Stacked Rounded Treatment Pills (2x2 on Tablet, vertical stack on Desktop) -->
+      <div class="md:col-span-2 lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-col justify-between gap-3.5">
+        <div class="text-xs font-bold text-ink sm:col-span-2 lg:hidden">
+          {t.booking.chooseService}
+        </div>
+        {t.treatments.items.map((item, idx) => (
+          <button
+            type="button"
+            data-bk-service={idx}
+            data-service-title={item.title}
+            class:list={[
+              "bk-service-btn group flex items-center justify-between gap-3 p-3.5 rounded-[22px] bg-brand-white border text-start transition-all cursor-pointer flex-1 shadow-[0_6px_18px_rgba(7,37,61,0.03)]",
+              idx === 0
+                ? "border-[#02349B] ring-2 ring-[#02349B]/12"
+                : "border-black/[0.05] hover:border-[#02349B]/40",
+            ]}
+          >
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-2xl bg-brand-white border border-black/[0.04] flex items-center justify-center shrink-0 overflow-hidden">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  class="w-full h-full object-contain scale-[1.35] mix-blend-multiply"
+                />
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-bold text-ink truncate">
+                  {item.title}
+                </div>
+                <div class="text-[11px] text-ink-muted truncate mt-0.5">
+                  {item.duration}
+                </div>
+              </div>
+            </div>
+
+            <span
+              class:list={[
+                "bk-service-check w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-colors",
+                idx === 0
+                  ? "bg-[#02349B] text-brand-white"
+                  : "bg-[#F4F7FB] text-ink-muted/40",
+              ]}
+            >
+              <svg
+                class="w-3.5 h-3.5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    // Reviews Carousel
+    const carousel = document.getElementById("rev-carousel");
+    const storiesRaw = carousel?.getAttribute("data-stories");
+    if (storiesRaw) {
+      const stories = JSON.parse(storiesRaw) as Array<{
+        name: string;
+        origin: string;
+        duration: string;
+        text: string;
+        image: string;
+        video: string;
+      }>;
+      let current = 0;
+      const videoEl = document.getElementById(
+        "rev-video",
+      ) as HTMLVideoElement | null;
+      const mediaBox = document.getElementById("rev-media-box");
+      const playBtn = document.getElementById("rev-play-btn");
+      const playIcon = document.getElementById("rev-icon-play");
+      const pauseIcon = document.getElementById("rev-icon-pause");
+      const playLabel = document.getElementById("rev-play-label");
+      const labelWatch =
+        carousel?.getAttribute("data-label-watch") || "Watch story";
+      const labelPause =
+        carousel?.getAttribute("data-label-pause") || "Pause story";
+      const quoteEl = document.getElementById("rev-quote");
+      const nameEl = document.getElementById("rev-name");
+      const originEl = document.getElementById("rev-origin");
+      const durationEl = document.getElementById("rev-duration");
+      const counterEl = document.getElementById("rev-counter");
+
+      const formatSecs = (secs: number) => {
+        const s = Math.max(0, Math.ceil(secs));
+        return `0:${String(s).padStart(2, "0")}`;
+      };
+
+      const setPlayingState = (playing: boolean) => {
+        playIcon?.classList.toggle("hidden", playing);
+        pauseIcon?.classList.toggle("hidden", !playing);
+        if (playLabel)
+          playLabel.textContent = playing ? labelPause : labelWatch;
+      };
+
+      const resetVideo = () => {
+        if (!videoEl) return;
+        videoEl.pause();
+        videoEl.currentTime = 0;
+        setPlayingState(false);
+        if (durationEl && Number.isFinite(videoEl.duration)) {
+          durationEl.textContent = formatSecs(videoEl.duration);
+        }
+      };
+
+      const togglePlay = () => {
+        if (!videoEl) return;
+        if (videoEl.paused) {
+          videoEl
+            .play()
+            .then(() => setPlayingState(true))
+            .catch(() => {});
+        } else {
+          videoEl.pause();
+          setPlayingState(false);
+        }
+      };
+
+      videoEl?.addEventListener("loadedmetadata", () => {
+        if (durationEl && Number.isFinite(videoEl.duration)) {
+          durationEl.textContent = formatSecs(videoEl.duration);
+        }
+      });
+
+      videoEl?.addEventListener("timeupdate", () => {
+        if (durationEl && Number.isFinite(videoEl.duration)) {
+          const remaining = Math.max(0, videoEl.duration - videoEl.currentTime);
+          durationEl.textContent = formatSecs(remaining);
+        }
+      });
+
+      videoEl?.addEventListener("ended", () => {
+        resetVideo();
+      });
+
+      playBtn?.addEventListener("click", togglePlay);
+      mediaBox?.addEventListener("click", togglePlay);
+
+      const renderStory = (nextIdx: number) => {
+        resetVideo();
+        current = (nextIdx + stories.length) % stories.length;
+        const item = stories[current];
+        if (videoEl && quoteEl) {
+          videoEl.style.opacity = "0";
+          quoteEl.style.opacity = "0";
+          setTimeout(() => {
+            videoEl.src = item.video;
+            videoEl.poster = item.image;
+            quoteEl.textContent = item.text;
+            if (nameEl) nameEl.textContent = item.name;
+            if (originEl) originEl.textContent = item.origin;
+            if (durationEl) durationEl.textContent = item.duration;
+            if (counterEl) {
+              const num = String(current + 1).padStart(2, "0");
+              const tot = String(stories.length).padStart(2, "0");
+              counterEl.textContent = `${num} / ${tot}`;
+            }
+            videoEl.style.opacity = "1";
+            quoteEl.style.opacity = "1";
+          }, 160);
+        }
+      };
+
+      document
+        .getElementById("rev-prev")
+        ?.addEventListener("click", () => renderStory(current - 1));
+      document
+        .getElementById("rev-next")
+        ?.addEventListener("click", () => renderStory(current + 1));
+    }
+
+    // Interactive Bento Booking State
+    const form = document.getElementById(
+      "booking-form",
+    ) as HTMLFormElement | null;
+    const submitBtn = document.getElementById("bk-submit-btn");
+    const errorHint = document.getElementById("bk-error-hint");
+    const nameInput = document.getElementById("b-name") as HTMLInputElement | null;
+    const phoneInput = document.getElementById("b-phone") as HTMLInputElement | null;
+    const successBox = document.getElementById("booking-success");
+    const sumAvatar = document.getElementById(
+      "bk-sum-avatar",
+    ) as HTMLImageElement | null;
+    const sumDoc = document.getElementById("bk-sum-doc");
+    const sumSpec = document.getElementById("bk-sum-spec");
+    const sumService = document.getElementById("bk-sum-service");
+    const sumSlot = document.getElementById("bk-sum-slot");
+
+    const docBtns = document.querySelectorAll<HTMLButtonElement>(".bk-doc-btn");
+    const dayBtns = document.querySelectorAll<HTMLButtonElement>(".bk-day-btn");
+    const timeBtns = document.querySelectorAll<HTMLButtonElement>(
+      ".bk-time-btn:not([disabled])",
+    );
+    const serviceBtns =
+      document.querySelectorAll<HTMLButtonElement>(".bk-service-btn");
+
+    let selectedDoc = sumDoc?.textContent?.trim() || "";
+    let selectedService = sumService?.textContent?.trim() || "";
+    let selectedDay = dayBtns[0]?.getAttribute("data-bk-day") || "";
+    let selectedTime = timeBtns[0]?.getAttribute("data-bk-time") || "";
+
+    const syncSummary = () => {
+      if (sumSlot) sumSlot.textContent = `${selectedDay} • ${selectedTime}`;
+    };
+
+    const selectServiceIdx = (idx: number) => {
+      serviceBtns.forEach((btn) => {
+        const match = Number(btn.getAttribute("data-bk-service")) === idx;
+        btn.classList.toggle("border-[#02349B]", match);
+        btn.classList.toggle("ring-2", match);
+        btn.classList.toggle("ring-[#02349B]/12", match);
+        btn.classList.toggle("border-black/[0.05]", !match);
+
+        const check = btn.querySelector(".bk-service-check");
+        check?.classList.toggle("bg-[#02349B]", match);
+        check?.classList.toggle("text-brand-white", match);
+        check?.classList.toggle("bg-[#F4F7FB]", !match);
+        check?.classList.toggle("text-ink-muted/40", !match);
+
+        if (match) {
+          selectedService =
+            btn.getAttribute("data-service-title") || selectedService;
+          if (sumService) sumService.textContent = selectedService;
+        }
+      });
+      syncSummary();
+    };
+
+    docBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = btn.getAttribute("data-bk-doc");
+        docBtns.forEach((b) => {
+          const active = b.getAttribute("data-bk-doc") === idx;
+          b.classList.toggle("border-[#02349B]", active);
+          b.classList.toggle("bg-[#02349B]/5", active);
+          b.classList.toggle("border-black/[0.07]", !active);
+          b.classList.toggle("bg-brand-white", !active);
+        });
+        selectedDoc = btn.getAttribute("data-doc-name") || selectedDoc;
+        if (sumDoc) sumDoc.textContent = selectedDoc;
+        if (sumSpec)
+          sumSpec.textContent = btn.getAttribute("data-doc-spec") || "";
+        if (sumAvatar)
+          sumAvatar.src = btn.getAttribute("data-doc-img") || sumAvatar.src;
+        syncSummary();
+      });
+    });
+
+    dayBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.getAttribute("data-bk-day") || "";
+        dayBtns.forEach((b) => {
+          const active = b.getAttribute("data-bk-day") === val;
+          b.classList.toggle("bg-[#02349B]", active);
+          b.classList.toggle("border-[#02349B]", active);
+          b.classList.toggle("text-brand-white", active);
+          b.classList.toggle("shadow-sm", active);
+          b.classList.toggle("bg-[#F4F7FB]", !active);
+          b.classList.toggle("border-transparent", !active);
+          b.classList.toggle("text-ink", !active);
+        });
+        selectedDay = val;
+        syncSummary();
+      });
+    });
+
+    timeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.getAttribute("data-bk-time") || "";
+        timeBtns.forEach((b) => {
+          const active = b.getAttribute("data-bk-time") === val;
+          b.classList.toggle("bg-brand-navy", active);
+          b.classList.toggle("border-brand-navy", active);
+          b.classList.toggle("text-brand-white", active);
+          b.classList.toggle("bg-brand-white", !active);
+          b.classList.toggle("border-black/10", !active);
+          b.classList.toggle("text-ink", !active);
+        });
+        selectedTime = val;
+        syncSummary();
+      });
+    });
+
+    serviceBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-bk-service"));
+        if (!Number.isNaN(idx)) selectServiceIdx(idx);
+      });
+    });
+
+    document
+      .querySelectorAll<HTMLElement>(".treatment-book-link")
+      .forEach((link) => {
+        link.addEventListener("click", () => {
+          const idx = Number(link.getAttribute("data-select-service"));
+          if (!Number.isNaN(idx)) selectServiceIdx(idx);
+        });
+      });
+
+    syncSummary();
+
+    const handleConfirm = () => {
+      const nameVal = nameInput?.value.trim() || "";
+      const phoneVal = phoneInput?.value.trim() || "";
+      if (!nameVal || !phoneVal) {
+        errorHint?.classList.remove("hidden");
+        if (!nameVal) nameInput?.focus();
+        else phoneInput?.focus();
+        return;
+      }
+      errorHint?.classList.add("hidden");
+      form?.classList.add("hidden");
+      successBox?.classList.remove("hidden");
+
+      const msg = `Hello Noor Dental, I would like to confirm my ${selectedService} with ${selectedDoc} on ${selectedDay} at ${selectedTime}. Name: ${nameVal} | Phone: ${phoneVal}`;
+      window.open(
+        `https://wa.me/97143889400?text=${encodeURIComponent(msg)}`,
+        "_blank",
+        "noopener,noreferrer",
+      );
+    };
+
+    submitBtn?.addEventListener("click", handleConfirm);
+    form?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleConfirm();
+    });
+  });
+</script>

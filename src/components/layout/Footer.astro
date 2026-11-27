@@ -1,0 +1,331 @@
+---
+import { translations, type Locale } from '../../i18n/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translations[locale];
+---
+
+<!-- Final Persuasion Bento-Notch CTA Card (Harmonizes with Hero) -->
+<section class="bg-brand-white pt-16 pb-10 lg:pt-24 lg:pb-14">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="relative">
+      <div
+        class="rounded-[28px] sm:rounded-[34px] px-7 pt-12 pb-28 sm:px-12 sm:pt-16 sm:pb-32 lg:px-16 lg:pt-20 lg:pb-32 text-brand-white overflow-hidden relative"
+        style="background: radial-gradient(circle at 82% 20%, #02349B 0%, #07253D 72%);"
+      >
+        <div class="max-w-2xl space-y-4">
+          <div class="inline-flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-cyan"></span>
+            <span class="text-xs font-semibold tracking-[0.18em] uppercase text-brand-white/70">
+              {t.finalCta.eyebrow}
+            </span>
+          </div>
+
+          <h2 class="text-3xl sm:text-4xl lg:text-[2.9rem] tracking-tight leading-[1.12]">
+            <span class="block font-semibold text-brand-white">{t.finalCta.titleBold}</span>
+            <span class="block font-light text-brand-white/75 mt-1">{t.finalCta.titleLight}</span>
+          </h2>
+
+          <p class="text-sm sm:text-base text-brand-white/70 leading-relaxed max-w-lg pt-1">
+            {t.finalCta.subtitle}
+          </p>
+        </div>
+      </div>
+
+      <!-- Bottom-Start White Bento-Notch Cutout (Exact 1:1 viewBox aspect ratio = zero SVG shrink/step) -->
+      <div class="flex items-center gap-2.5 sm:gap-3 absolute -bottom-px -start-px z-20 bg-brand-white h-[65px] pe-3 sm:pe-4 ps-1 pt-1">
+        <!-- Smooth Concave Top-Start Fillet -->
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 32 34"
+          class="w-8 h-[34px] absolute -top-[33px] start-0 pointer-events-none text-brand-white rtl:-scale-x-100"
+          fill="currentColor"
+        >
+          <path d="M-1 0 H0 A32 32 0 0 0 32 32 V34 H-1 Z" />
+        </svg>
+
+        <!-- Tangent C1 Circular S-Curve End Bridge (Exact 66x65 matching viewBox) -->
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 66 65"
+          class="w-[66px] h-[65px] absolute bottom-0 -end-[64px] pointer-events-none text-brand-white rtl:-scale-x-100"
+          fill="currentColor"
+        >
+          <path d="M-1 0 H2 A32 32 0 0 1 34 32 A32 32 0 0 0 66 64 V65 H-1 Z" />
+        </svg>
+
+        <a
+          href="https://wa.me/97143889400"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center h-11 sm:h-12 px-5 sm:px-8 rounded-full text-xs sm:text-sm font-semibold bg-[#02349B] text-brand-white hover:bg-[#001B52] transition-colors shadow-sm shadow-[#02349B]/25 shrink-0"
+        >
+          {t.finalCta.ctaWhatsapp}
+        </a>
+
+        <a
+          href="#booking"
+          class="inline-flex items-center gap-2 sm:gap-3 h-11 sm:h-12 ps-4 sm:ps-5 pe-1 sm:pe-1.5 rounded-full text-xs sm:text-sm font-medium border border-brand-navy/25 bg-brand-white text-brand-navy hover:border-[#02349B] transition-colors group shrink-0"
+        >
+          <span>{t.finalCta.ctaBook}</span>
+          <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-brand-navy text-brand-white flex items-center justify-center group-hover:bg-[#02349B] transition-colors shrink-0">
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 15l-6-6-6 6" />
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Swiss-Luxury White Editorial Footer (Compact on Mobile, Harmonizes with White Canvas) -->
+<footer class="bg-brand-white text-ink pt-8 pb-8 sm:pt-12 sm:pb-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="border-t border-black/[0.08] pt-9 pb-8 sm:pt-14 sm:pb-12 grid sm:grid-cols-2 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-8">
+      <!-- Brand Column -->
+      <div class="lg:col-span-4 space-y-3 sm:space-y-4">
+        <div class="flex items-center justify-between gap-4 sm:block">
+          <a href={locale === 'ar' ? '/ar' : '/'} class="inline-flex items-center gap-3">
+            <img src="/images/logo/logo.svg" alt={t.nav.brand} class="w-6 h-6 sm:w-7 sm:h-7 object-contain opacity-90" />
+            <div class="leading-none">
+              <span class="block text-sm sm:text-base font-bold tracking-tight text-ink">{t.nav.brand}</span>
+              <span class="block text-[9px] font-semibold tracking-[0.24em] text-[#02349B] uppercase mt-1">{t.nav.brandSub}</span>
+            </div>
+          </a>
+
+          <a
+            href={t.nav.langHref}
+            class="sm:hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border border-black/15 text-ink"
+          >
+            <span>{t.nav.langSwitch}</span>
+          </a>
+        </div>
+
+        <p class="hidden sm:block text-sm text-ink-muted leading-relaxed max-w-xs">{t.footer.desc}</p>
+        <div class="inline-flex items-center gap-2 text-xs font-medium text-ink">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#02349B]"></span>
+          <span>{t.footer.license}</span>
+        </div>
+      </div>
+
+      <!-- Explore Column (Horizontal wrap on mobile = ultra-compact) -->
+      <div class="lg:col-span-2 space-y-2.5 sm:space-y-3.5">
+        <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-muted">{t.footer.linksTitle}</div>
+        <ul class="flex flex-wrap gap-x-5 gap-y-2 sm:block sm:space-y-2.5 text-sm text-ink">
+          <li><a href={locale === 'ar' ? '/ar/treatments' : '/treatments'} class="hover:text-[#02349B] transition-colors">{t.nav.treatments}</a></li>
+          <li><a href={locale === 'ar' ? '/ar/results' : '/results'} class="hover:text-[#02349B] transition-colors">{t.nav.cases}</a></li>
+          <li><a href={locale === 'ar' ? '/ar/team' : '/team'} class="hover:text-[#02349B] transition-colors">{t.nav.doctors}</a></li>
+          <li><a href={locale === 'ar' ? '/ar/about' : '/about'} class="hover:text-[#02349B] transition-colors">{locale === 'ar' ? 'عن العيادة' : 'About'}</a></li>
+          <li><a href={locale === 'ar' ? '/ar/journal' : '/journal'} class="hover:text-[#02349B] transition-colors">{locale === 'ar' ? 'المجلة' : 'Journal'}</a></li>
+          <li><a href={locale === 'ar' ? '/ar/contact' : '/contact'} class="hover:text-[#02349B] transition-colors">{t.nav.contact}</a></li>
+        </ul>
+      </div>
+
+      <!-- Location & Valet Column -->
+      <div class="lg:col-span-3 space-y-2 sm:space-y-3.5">
+        <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-muted">{t.footer.contactTitle}</div>
+        <div class="space-y-2 text-xs sm:text-sm text-ink">
+          <p class="leading-relaxed text-ink-muted">{t.footer.address}</p>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <a
+              href="https://maps.google.com/?q=Al+Wasl+Road+Jumeirah+1+Dubai"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#02349B] hover:text-[#001B52] transition-colors"
+            >
+              <span>{t.footer.mapLabel}</span>
+              <svg class="w-3.5 h-3.5 rtl:-scale-x-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
+              </svg>
+            </a>
+            <span class="text-xs text-ink-muted">{t.footer.valetLabel}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hours, Phone & Language Column -->
+      <div class="lg:col-span-3 space-y-2 sm:space-y-3.5">
+        <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-muted">{t.booking.statLeftLbl}</div>
+        <div class="space-y-2 text-xs sm:text-sm text-ink">
+          <p class="text-xs leading-relaxed text-ink-muted">{t.footer.hoursLabel}</p>
+          <div class="flex items-center justify-between sm:block gap-4">
+            <a href="tel:+97143889400" dir="ltr" class="inline-block font-semibold text-ink hover:text-[#02349B] transition-colors">
+              {t.footer.phone}
+            </a>
+            <div class="hidden sm:block pt-2">
+              <a
+                href={t.nav.langHref}
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border border-black/15 text-ink hover:border-[#02349B] hover:text-[#02349B] transition-colors"
+              >
+                <span>{t.nav.langSwitch}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-5 border-t border-black/[0.06] flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-xs text-ink-muted">
+      <span>{t.footer.copyright}</span>
+      <div class="flex items-center gap-4">
+        <a href={locale === 'ar' ? '/ar/privacy' : '/privacy'} class="hover:text-[#02349B] transition-colors">
+          {locale === 'ar' ? 'الخصوصية' : 'Privacy Policy'}
+        </a>
+        <a href={locale === 'ar' ? '/ar/terms' : '/terms'} class="hover:text-[#02349B] transition-colors">
+          {locale === 'ar' ? 'الشروط والأحكام' : 'Terms & Disclaimer'}
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Minimal Floating Online Concierge Messenger Drawer & Trigger -->
+<div id="concierge-root" class="fixed bottom-5 end-5 z-50 flex flex-col items-end gap-3">
+  <!-- Messenger Card -->
+  <div
+    id="concierge-drawer"
+    class="hidden w-[320px] sm:w-[350px] rounded-[24px] bg-brand-white border border-black/[0.08] shadow-[0_24px_60px_rgba(7,37,61,0.18)] overflow-hidden"
+  >
+    <!-- Header -->
+    <div class="bg-brand-navy text-brand-white px-5 py-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="relative w-9 h-9 rounded-full bg-brand-white/10 p-1.5 flex items-center justify-center">
+          <img src="/images/logo/logo-white.svg" alt={t.nav.brand} class="w-full h-full object-contain" />
+          <span class="absolute -bottom-0.5 -end-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-brand-navy"></span>
+        </div>
+        <div>
+          <div class="text-xs font-bold leading-tight">{t.concierge.title}</div>
+          <div class="text-[10px] text-brand-white/70 mt-0.5">{t.concierge.status}</div>
+        </div>
+      </div>
+
+      <button
+        id="concierge-close"
+        type="button"
+        aria-label="Close"
+        class="w-7 h-7 rounded-full bg-brand-white/10 hover:bg-brand-white/20 flex items-center justify-center transition-colors cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Chat Body -->
+    <div class="p-4 bg-[#F8FAFC] space-y-3">
+      <div class="bg-brand-white rounded-2xl rounded-ss-sm p-3.5 border border-black/[0.05] text-xs text-ink leading-relaxed shadow-xs">
+        {t.concierge.welcome}
+      </div>
+
+      <div class="flex flex-wrap gap-1.5">
+        {
+          t.concierge.quickReplies.map((qr) => (
+            <button
+              type="button"
+              data-qr={qr}
+              class="concierge-qr px-3 py-1.5 rounded-full bg-brand-white border border-black/10 text-[11px] font-medium text-ink hover:border-[#02349B] hover:text-[#02349B] transition-colors cursor-pointer"
+            >
+              {qr}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Input Footer -->
+    <form id="concierge-form" class="p-3 bg-brand-white border-t border-black/[0.06] flex items-center gap-2">
+      <input
+        id="concierge-input"
+        type="text"
+        placeholder={t.concierge.placeholder}
+        class="flex-1 px-3.5 py-2 rounded-full bg-[#F4F7FB] text-xs text-ink focus:outline-none focus:ring-1 focus:ring-[#02349B]"
+      />
+      <button
+        type="submit"
+        aria-label={t.concierge.send}
+        class="w-9 h-9 rounded-full bg-[#02349B] text-brand-white flex items-center justify-center hover:bg-[#001B52] transition-colors shrink-0 cursor-pointer"
+      >
+        <svg class="w-4 h-4 rtl:-scale-x-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+        </svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- Minimal Floating Trigger Pill -->
+  <button
+    id="floating-wa"
+    type="button"
+    aria-expanded="false"
+    class="inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-brand-white text-ink border border-black/10 shadow-[0_10px_30px_rgba(7,37,61,0.14)] hover:border-[#02349B] transition-all duration-300 opacity-0 translate-y-3 pointer-events-none cursor-pointer"
+  >
+    <span class="relative flex h-2 w-2">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+    </span>
+    <svg class="w-4 h-4 text-[#02349B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+    <span class="text-xs font-semibold">{t.whatsappFloat}</span>
+  </button>
+</div>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const waBtn = document.getElementById('floating-wa');
+    const drawer = document.getElementById('concierge-drawer');
+    const closeBtn = document.getElementById('concierge-close');
+    const cForm = document.getElementById('concierge-form') as HTMLFormElement | null;
+    const cInput = document.getElementById('concierge-input') as HTMLInputElement | null;
+    const heroEl = document.querySelector('main > section');
+
+    if (waBtn && heroEl && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          const show = !entry.isIntersecting;
+          waBtn.classList.toggle('opacity-0', !show);
+          waBtn.classList.toggle('translate-y-3', !show);
+          waBtn.classList.toggle('pointer-events-none', !show);
+          if (!show) drawer?.classList.add('hidden');
+        },
+        { threshold: 0.15 }
+      );
+      observer.observe(heroEl);
+    }
+
+    waBtn?.addEventListener('click', () => {
+      const hidden = drawer?.classList.toggle('hidden');
+      waBtn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+      if (!hidden) cInput?.focus();
+    });
+
+    closeBtn?.addEventListener('click', () => {
+      drawer?.classList.add('hidden');
+      waBtn?.setAttribute('aria-expanded', 'false');
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('.concierge-qr').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const text = btn.getAttribute('data-qr') || '';
+        if (cInput) {
+          cInput.value = text;
+          cInput.focus();
+        }
+      });
+    });
+
+    cForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = cInput?.value.trim();
+      if (!val) return;
+      window.open(`https://wa.me/97143889400?text=${encodeURIComponent(val)}`, '_blank', 'noopener,noreferrer');
+      if (cInput) cInput.value = '';
+      drawer?.classList.add('hidden');
+    });
+  });
+</script>

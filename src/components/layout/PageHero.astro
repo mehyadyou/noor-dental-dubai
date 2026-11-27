@@ -1,0 +1,28 @@
+---
+interface Props {
+  eyebrow: string;
+  titleBold: string;
+  titleLight: string;
+  subtitle?: string;
+}
+
+const { eyebrow, titleBold, titleLight, subtitle } = Astro.props;
+---
+
+<section class="bg-brand-white pt-14 pb-10 sm:pt-20 sm:pb-14 border-b border-black/[0.06]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl space-y-4">
+      <div class="inline-flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#02349B]"></span>
+        <span class="text-xs font-semibold tracking-[0.18em] uppercase text-ink-muted">{eyebrow}</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] tracking-tight leading-[1.1]">
+        <span class="font-bold text-ink">{titleBold}</span>{' '}
+        <span class="font-light text-ink-muted">{titleLight}</span>
+      </h1>
+
+      {subtitle && <p class="text-sm sm:text-base text-ink-muted leading-relaxed max-w-2xl pt-1">{subtitle}</p>}
+    </div>
+  </div>
+</section>

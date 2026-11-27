@@ -1,0 +1,21 @@
+---
+import Layout from './Layout.astro';
+import SubpageHeader from '../components/layout/SubpageHeader.astro';
+import Footer from '../components/layout/Footer.astro';
+import type { Locale } from '../i18n/translations';
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+}
+
+const { locale, currentPath } = Astro.props;
+---
+
+<Layout locale={locale}>
+  <SubpageHeader locale={locale} currentPath={currentPath} />
+  <main>
+    <slot />
+  </main>
+  <Footer locale={locale} />
+</Layout>

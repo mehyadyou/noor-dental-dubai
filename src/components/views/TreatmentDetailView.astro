@@ -1,0 +1,164 @@
+---
+import { localizedHref, type TreatmentDetail } from '../../data/clinicData';
+import type { Locale } from '../../i18n/translations';
+
+interface Props {
+  locale: Locale;
+  treatment: TreatmentDetail;
+}
+
+const { locale, treatment } = Astro.props;
+const isAr = locale === 'ar';
+const d = treatment[locale];
+const waHref = `https://wa.me/97143889400?text=${encodeURIComponent(
+  isAr ? `مرحباً عيادة نور، أود الاستفسار عن ${d.title}` : `Hello Noor Dental, I would like to inquire about ${d.title}.`
+)}`;
+---
+
+<!-- Hero Overview -->
+<section class="bg-brand-white pt-12 pb-16 lg:pt-16 lg:pb-24 border-b border-black/[0.06]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <a
+      href={localizedHref(locale, '/treatments')}
+      class="inline-flex items-center gap-2 text-xs font-semibold text-ink-muted hover:text-[#02349B] transition-colors mb-8"
+    >
+      <svg class="w-3.5 h-3.5 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6" />
+      </svg>
+      <span>{isAr ? 'العودة لجميع العلاجات' : 'Back to All Treatments'}</span>
+    </a>
+
+    <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div class="lg:col-span-6 space-y-5">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="px-3.5 py-1 rounded-full text-xs font-semibold bg-[#02349B]/10 text-[#02349B]">{d.tag}</span>
+          <span class="text-xs font-medium text-ink-muted">{d.duration}</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-bold text-ink tracking-tight leading-[1.1]">{d.title}</h1>
+        <p class="text-base text-ink-muted leading-relaxed">{d.overview}</p>
+
+        <!-- Transparent Pricing & 0% Installments Box -->
+        <div class="rounded-2xl bg-[#F4F7FB] border border-black/[0.05] p-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+              {isAr ? 'الاستثمار التقديري' : 'Transparent Starting Price'}
+            </div>
+            <div class="text-xl font-bold text-ink mt-0.5">{d.startingPrice}</div>
+            <div class="text-xs text-[#02349B] font-medium mt-0.5">{d.installments}</div>
+          </div>
+
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-[#02349B] text-brand-white hover:bg-[#001B52] transition-colors"
+          >
+            {isAr ? 'استشارة فورية عبر واتساب' : 'Consult on WhatsApp'}
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 flex items-center justify-center bg-brand-white rounded-[28px] p-6 border border-black/[0.05]">
+        <img src={treatment.image} alt={d.title} class="w-full max-w-[400px] h-auto object-contain mix-blend-multiply" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Step-by-Step Timeline & Swiss Materials -->
+<section class="py-16 lg:py-24 bg-[#F8FAFC]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12">
+    <!-- Timeline -->
+    <div class="lg:col-span-7 space-y-6">
+      <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+        {isAr ? 'مراحل العلاج خطوة بخطوة' : 'Step-by-Step Clinical Timeline'}
+      </h2>
+
+      <div class="space-y-4">
+        {
+          d.timeline.map((step) => (
+            <div class="rounded-2xl bg-brand-white p-6 border border-black/[0.05] flex gap-5 items-start">
+              <span class="px-3 py-1 rounded-full bg-[#02349B] text-brand-white text-xs font-bold shrink-0">{step.step}</span>
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-ink">{step.title}</h3>
+                <p class="text-sm text-ink-muted mt-1.5 leading-relaxed">{step.desc}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Materials & Ideal For -->
+    <div class="lg:col-span-5 space-y-6">
+      <div class="rounded-3xl bg-brand-navy text-brand-white p-7 space-y-5">
+        <div class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-cyan">
+          {isAr ? 'المواد والتقنيات المعتمدة' : 'Certified Materials & Tech'}
+        </div>
+        {
+          d.materials.map((m) => (
+            <div class="pb-4 border-b border-brand-white/12 last:border-0 last:pb-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-base">{m.name}</span>
+                <span class="text-[11px] text-brand-cyan">{m.origin}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-brand-white/70 mt-1.5 leading-relaxed">{m.desc}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="rounded-3xl bg-brand-white p-7 border border-black/[0.05] space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#02349B]">
+          {isAr ? 'مناسب لمن؟' : 'Ideal Candidates'}
+        </div>
+        {
+          d.idealFor.map((item) => (
+            <div class="flex items-center gap-2.5 text-sm text-ink">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#02349B] shrink-0"></span>
+              <span>{item}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Dedicated Before & After Pair + FAQs -->
+<section class="py-16 lg:py-24 bg-brand-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-start">
+    <div class="lg:col-span-6 space-y-4">
+      <h2 class="text-2xl font-bold text-ink">{isAr ? 'النتيجة السريرية لهذه الحالة' : 'Clinical Result Comparison'}</h2>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-[#F4F7FB]">
+          <img src={treatment.beforeImg} alt="Before" class="w-full h-full object-cover" loading="lazy" />
+          <span class="absolute top-3 start-3 px-3 py-1 rounded-full bg-black/40 backdrop-blur-sm text-[11px] font-medium text-brand-white">
+            {isAr ? 'قبل' : 'Before'}
+          </span>
+        </div>
+        <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-[#F4F7FB]">
+          <img src={treatment.afterImg} alt="After" class="w-full h-full object-cover" loading="lazy" />
+          <span class="absolute top-3 start-3 px-3 py-1 rounded-full bg-[#02349B] text-[11px] font-medium text-brand-white">
+            {isAr ? 'بعد' : 'After'}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-6 space-y-4">
+      <h2 class="text-2xl font-bold text-ink">{isAr ? 'أسئلة خاصة بهذا العلاج' : 'Procedure FAQs'}</h2>
+      <div class="divide-y divide-black/[0.08] border-y border-black/[0.08]">
+        {
+          d.faqs.map((f) => (
+            <div class="py-5 space-y-2">
+              <h3 class="text-base font-bold text-ink">{f.q}</h3>
+              <p class="text-sm text-ink-muted leading-relaxed">{f.a}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

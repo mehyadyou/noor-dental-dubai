@@ -1,0 +1,60 @@
+---
+import type { Locale } from '../../i18n/translations';
+import PageHero from '../layout/PageHero.astro';
+
+interface Props {
+  locale: Locale;
+  type: 'privacy' | 'terms';
+}
+
+const { locale, type } = Astro.props;
+const isAr = locale === 'ar';
+
+const content =
+  type === 'privacy'
+    ? {
+        eyebrow: isAr ? 'الامتثال والخصوصية' : 'LEGAL & PRIVACY',
+        titleBold: isAr ? 'سياسة الخصوصية' : 'Privacy Policy',
+        titleLight: isAr ? 'وحماية بيانات المراجعين.' : '& Patient Confidentiality.',
+        sections: isAr
+          ? [
+              { h: '1. حماية البيانات الطبية (وفق معايير هيئة الصحة بدبي)', p: 'تلتزم عيادة نور لطب الأسنان بحماية سرية كافة المعلومات الشخصية والصور السريرية وفق قوانين حماية البيانات الصحية في دولة الإمارات العربية المتحدة وهيئة الصحة بدبي (DHA).' },
+              { h: '2. استخدام نماذج الحجز والواتساب', p: 'تُستخدم بيانات الاسم ورقم الهاتف حصراً لتنسيق مواعيد الاستشارة وتقديم خطط العلاج المطلوبة دون مشاركتها مع أي أطراف تسويقية خارجية.' },
+              { h: '3. ملفات تعريف الارتباط والإعلانات', p: 'نستخدم ملفات تعريف ارتباط تقنية لتحسين سرعة الموقع وقياس جودة الحملات الإعلانية وفق سياسات Google وMeta.' },
+            ]
+          : [
+              { h: '1. Patient Confidentiality & UAE / DHA Compliance', p: 'Noor Dental Studio Dubai safeguards all personal contact details and clinical inquiries in strict accordance with UAE Federal Health Data Privacy regulations and Dubai Health Authority (DHA) standards.' },
+              { h: '2. Appointment & WhatsApp Concierge Data', p: 'Information submitted through our booking widget or WhatsApp concierge is used solely to coordinate your consultation, treatment planning, and follow-up care—never sold or shared with third-party marketers.' },
+              { h: '3. Cookies & Advertising Compliance', p: 'Minimal analytics and session preferences (such as language selection) are stored locally to ensure a seamless bilingual experience.' },
+            ],
+      }
+    : {
+        eyebrow: isAr ? 'الشروط والأحكام' : 'TERMS & DISCLAIMER',
+        titleBold: isAr ? 'الشروط والأحكام' : 'Terms of Use',
+        titleLight: isAr ? 'وإخلاء المسؤولية الطبية.' : '& Medical Disclaimer.',
+        sections: isAr
+          ? [
+              { h: '1. إخلاء المسؤولية الطبية', p: 'المعلومات والأسعار التقديرية المعروضة على هذا الموقع مخصصة للتثقيف العام ولا تغني عن الفحص السريري والتشخيص المباشر لدى طبيب الأسنان المرخص.' },
+              { h: '2. شروط الضمان السريري', p: 'يخضع الضمان لمدة 10 سنوات على عدسات البورسلين وضمان زراعة الأسنان لالتزام المراجع بزيارات الفحص والتنظيف الدورية كل 6 أشهر.' },
+            ]
+          : [
+              { h: '1. Medical Disclaimer', p: 'All clinical descriptions, timelines, and starting price estimates on this website are for informational purposes only and do not substitute an in-person clinical examination by a DHA-licensed dentist.' },
+              { h: '2. Clinical Warranty Conditions', p: 'Our 10-year E-max veneer warranty and Straumann® implant guarantee remain valid with routine 6-month hygiene and check-up visits.' },
+            ],
+      };
+---
+
+<PageHero eyebrow={content.eyebrow} titleBold={content.titleBold} titleLight={content.titleLight} />
+
+<section class="py-16 lg:py-24 bg-[#F8FAFC]">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    {
+      content.sections.map((s) => (
+        <div class="rounded-2xl bg-brand-white p-6 sm:p-8 border border-black/[0.06] space-y-2">
+          <h2 class="text-lg font-bold text-ink">{s.h}</h2>
+          <p class="text-sm sm:text-base text-ink-muted leading-relaxed">{s.p}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>

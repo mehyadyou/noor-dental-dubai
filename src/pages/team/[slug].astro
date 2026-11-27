@@ -1,0 +1,15 @@
+---
+import SubpageLayout from '../../layouts/SubpageLayout.astro';
+import DoctorDetailView from '../../components/views/DoctorDetailView.astro';
+import { doctorsData } from '../../data/clinicData';
+
+export function getStaticPaths() {
+  return doctorsData.map((d) => ({ params: { slug: d.slug }, props: { doctor: d } }));
+}
+
+const { doctor } = Astro.props;
+---
+
+<SubpageLayout locale="en" currentPath={`/team/${doctor.slug}`}>
+  <DoctorDetailView locale="en" doctor={doctor} />
+</SubpageLayout>

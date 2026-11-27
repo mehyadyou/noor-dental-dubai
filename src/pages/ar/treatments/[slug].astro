@@ -1,0 +1,15 @@
+---
+import SubpageLayout from '../../../layouts/SubpageLayout.astro';
+import TreatmentDetailView from '../../../components/views/TreatmentDetailView.astro';
+import { treatmentsData } from '../../../data/clinicData';
+
+export function getStaticPaths() {
+  return treatmentsData.map((t) => ({ params: { slug: t.slug }, props: { treatment: t } }));
+}
+
+const { treatment } = Astro.props;
+---
+
+<SubpageLayout locale="ar" currentPath={`/treatments/${treatment.slug}`}>
+  <TreatmentDetailView locale="ar" treatment={treatment} />
+</SubpageLayout>

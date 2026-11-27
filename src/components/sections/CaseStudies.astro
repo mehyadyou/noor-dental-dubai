@@ -1,0 +1,325 @@
+---
+import { translations, type Locale } from "../../i18n/translations";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translations[locale];
+const first = t.cases.items[0];
+const isRtl = locale === "ar";
+---
+
+<section id="cases" class="py-20 lg:py-28 bg-brand-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="mb-10 lg:mb-12">
+      <div class="inline-flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#02349B]"></span>
+        <span class="text-xs font-semibold tracking-[0.18em] uppercase text-ink-muted">
+          {t.cases.eyebrow}
+        </span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] tracking-tight mt-2.5 leading-tight">
+        <span class="font-bold text-ink">{t.cases.titleBold}</span>{" "}
+        <span class="font-light text-ink-muted">{t.cases.titleLight}</span>
+      </h2>
+    </div>
+
+    <!-- Interactive Before / After Bento-Notch Stage -->
+    <div class="relative">
+      <div
+        id="ba-stage"
+        data-rtl={isRtl ? "true" : "false"}
+        style="--ba-pos: 50%;"
+        class="relative h-[360px] sm:h-[460px] lg:h-[520px] select-none touch-none cursor-ew-resize"
+      >
+        <!-- Isolated Clipped Image Container (Prevents notch corner anti-alias fringes) -->
+        <div class="absolute inset-0 rounded-[26px] sm:rounded-[30px] overflow-hidden bg-brand-navy">
+          <!-- After Image (Base Layer) -->
+          <img
+            id="ba-after-img"
+            src={first.afterImg}
+            alt={`${first.title} - ${t.cases.afterLabel}`}
+            class="w-full h-full object-cover object-center pointer-events-none select-none"
+            draggable="false"
+          />
+
+          <!-- Before Image (Clipped Overlay Layer) -->
+          <img
+            id="ba-before-img"
+            src={first.beforeImg}
+            alt={`${first.title} - ${t.cases.beforeLabel}`}
+            class:list={[
+              "absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none",
+              isRtl ? "ba-clip-rtl" : "ba-clip-ltr",
+            ]}
+            draggable="false"
+          />
+
+          <!-- Before / After Pills -->
+          <span class="pointer-events-none absolute top-4 start-4 sm:top-5 sm:start-6 z-10 px-4 py-1.5 rounded-full bg-black/30 backdrop-blur-md text-xs font-medium text-brand-white">
+            {t.cases.beforeLabel}
+          </span>
+          <span class="pointer-events-none absolute top-4 end-4 sm:top-5 sm:end-6 z-10 px-4 py-1.5 rounded-full bg-black/30 backdrop-blur-md text-xs font-medium text-brand-white">
+            {t.cases.afterLabel}
+          </span>
+
+          <!-- Vertical Divider Line & Handle -->
+          <div
+            id="ba-divider"
+            class="pointer-events-none absolute inset-y-0 z-20 flex items-center justify-center"
+            style={
+              isRtl
+                ? "right: var(--ba-pos); transform: translateX(50%);"
+                : "left: var(--ba-pos); transform: translateX(-50%);"
+            }
+          >
+            <div class="w-[2px] h-full bg-brand-white/90 shadow-[0_0_12px_rgba(0,0,0,0.25)]"></div>
+            <div class="absolute w-10 h-10 rounded-full bg-brand-white text-ink shadow-lg flex items-center justify-center border border-black/5">
+              <svg
+                class="w-4 h-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M8 7l-5 5 5 5M16 7l5 5-5 5"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom-Start White Bento-Notch Info Card (Sibling outside overflow-hidden) -->
+        <div
+          class="ba-notch absolute bottom-0 start-0 z-30 pt-4 sm:pt-5 ps-4 sm:ps-5 cursor-default"
+          data-no-drag="true"
+        >
+          <!-- Flat white body: stops where the S-curve begins -->
+          <div aria-hidden="true" class="ba-notch-body bg-brand-white"></div>
+
+          <!-- Concave Top-Start Fillet -->
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 32 32"
+            class="ba-notch-fillet pointer-events-none text-brand-white rtl:-scale-x-100"
+            fill="currentColor"
+          >
+            <path d="M-1 0 H0 A32 32 0 0 0 32 32 V33 H-1 Z" />
+          </svg>
+
+          <!-- End S-Curve: arc → straight slope → arc (fixed aspect ratio, never stretched) -->
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 116.53 102"
+            class="ba-notch-curve pointer-events-none text-brand-white rtl:-scale-x-100"
+            fill="currentColor"
+          >
+            <path d="M-1 0 H0 A50.2 50.2 0 0 1 45.37 28.71 L64.47 69.05 A57.6 57.6 0 0 0 116.53 102 V103 H-1 Z" />
+          </svg>
+
+          <div class="relative space-y-1.5 sm:space-y-2">
+            <h3
+              id="ba-title"
+              class="text-lg sm:text-xl font-bold text-ink leading-tight truncate"
+            >
+              {first.title}
+            </h3>
+            <p id="ba-meta" class="text-xs sm:text-sm text-ink-muted truncate">
+              {first.meta}
+            </p>
+            <div class="pt-1">
+              <a
+                href="https://wa.me/97143889400"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold bg-[#02349B] text-brand-white hover:bg-[#001B52] transition-colors shadow-sm shadow-[#02349B]/20"
+              >
+                <span>{t.cases.whatsappCta}</span>
+                <svg
+                  class="w-3.5 h-3.5 rtl:-scale-x-100"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M7 17L17 7M9 7h8v8"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Thumbnail Switcher Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mt-5">
+        {t.cases.items.map((item, idx) => (
+          <button
+            type="button"
+            data-ba-thumb={idx}
+            data-title={item.title}
+            data-meta={item.meta}
+            data-before={item.beforeImg}
+            data-after={item.afterImg}
+            aria-pressed={idx === 0 ? "true" : "false"}
+            class:list={[
+              "ba-thumb-btn group relative h-24 sm:h-28 rounded-2xl overflow-hidden text-start transition-all cursor-pointer border-2",
+              idx === 0
+                ? "border-[#02349B] ring-2 ring-[#02349B]/15"
+                : "border-transparent opacity-65 hover:opacity-100",
+            ]}
+          >
+            <img
+              src={item.afterImg}
+              alt={item.tab}
+              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+            <span class="absolute bottom-2.5 start-3.5 end-3 text-xs sm:text-sm font-semibold text-brand-white truncate">
+              {item.tab}
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ba-clip-ltr {
+    clip-path: inset(0 calc(100% - var(--ba-pos, 50%)) 0 0);
+  }
+  .ba-clip-rtl {
+    clip-path: inset(0 0 0 calc(100% - var(--ba-pos, 50%)));
+  }
+
+  /* Notch geometry: every size derives from the card height */
+  .ba-notch {
+    --notch-h: 116px;
+    --notch-r: 36px; /* whole pixels: no hairline step */
+    height: var(--notch-h);
+    max-width: calc(100% - var(--notch-h) * 0.97);
+  }
+  .ba-notch-body {
+    position: absolute;
+    top: 0;
+    bottom: -1px;
+    inset-inline-start: -1px;
+    inset-inline-end: calc(var(--notch-h) * 0.18 - 1px);
+  }
+  .ba-notch-fillet {
+    position: absolute;
+    bottom: 100%;
+    inset-inline-start: 0;
+    width: var(--notch-r);
+    height: var(--notch-r);
+    overflow: visible;
+  }
+  .ba-notch-curve {
+    position: absolute;
+    bottom: 0;
+    /* the curve starts slightly before the text ends, as in the design */
+    inset-inline-start: calc(100% - var(--notch-h) * 0.18);
+    width: calc(var(--notch-h) * 116.53 / 102);
+    height: var(--notch-h);
+    max-width: none;
+    overflow: visible;
+  }
+  @media (max-width: 359px) {
+    .ba-notch {
+      --notch-h: 108px;
+      --notch-r: 34px;
+    }
+  }
+  @media (min-width: 640px) {
+    .ba-notch {
+      --notch-h: 133px;
+      --notch-r: 42px;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const stage = document.getElementById("ba-stage");
+    const beforeImg = document.getElementById(
+      "ba-before-img",
+    ) as HTMLImageElement | null;
+    const afterImg = document.getElementById(
+      "ba-after-img",
+    ) as HTMLImageElement | null;
+    const titleEl = document.getElementById("ba-title");
+    const metaEl = document.getElementById("ba-meta");
+    const thumbs =
+      document.querySelectorAll<HTMLButtonElement>(".ba-thumb-btn");
+
+    if (!stage) return;
+    const isRtl = stage.getAttribute("data-rtl") === "true";
+    let isDragging = false;
+
+    const updatePos = (clientX: number) => {
+      const rect = stage.getBoundingClientRect();
+      let ratio = (clientX - rect.left) / rect.width;
+      if (isRtl) ratio = 1 - ratio;
+      const clamped = Math.max(6, Math.min(94, ratio * 100));
+      stage.style.setProperty("--ba-pos", `${clamped}%`);
+    };
+
+    stage.addEventListener("pointerdown", (e) => {
+      const target = e.target as HTMLElement;
+      if (target.closest('[data-no-drag="true"]')) return;
+      isDragging = true;
+      stage.setPointerCapture(e.pointerId);
+      updatePos(e.clientX);
+    });
+
+    stage.addEventListener("pointermove", (e) => {
+      if (!isDragging) return;
+      updatePos(e.clientX);
+    });
+
+    const stopDrag = () => {
+      isDragging = false;
+    };
+    stage.addEventListener("pointerup", stopDrag);
+    stage.addEventListener("pointercancel", stopDrag);
+
+    thumbs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = btn.getAttribute("data-ba-thumb");
+        const newBefore = btn.getAttribute("data-before");
+        const newAfter = btn.getAttribute("data-after");
+        const newTitle = btn.getAttribute("data-title");
+        const newMeta = btn.getAttribute("data-meta");
+
+        if (beforeImg && newBefore) beforeImg.src = newBefore;
+        if (afterImg && newAfter) afterImg.src = newAfter;
+        if (titleEl && newTitle) titleEl.textContent = newTitle;
+        if (metaEl && newMeta) metaEl.textContent = newMeta;
+
+        stage.style.setProperty("--ba-pos", "50%");
+
+        thumbs.forEach((b) => {
+          const active = b.getAttribute("data-ba-thumb") === idx;
+          b.setAttribute("aria-pressed", active ? "true" : "false");
+          b.classList.toggle("border-[#02349B]", active);
+          b.classList.toggle("ring-2", active);
+          b.classList.toggle("ring-[#02349B]/15", active);
+          b.classList.toggle("border-transparent", !active);
+          b.classList.toggle("opacity-65", !active);
+          b.classList.toggle("hover:opacity-100", !active);
+        });
+      });
+    });
+  });
+</script>

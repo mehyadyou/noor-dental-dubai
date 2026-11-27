@@ -1,0 +1,29 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../sections/Hero.astro';
+import Treatments from '../sections/Treatments.astro';
+import CaseStudies from '../sections/CaseStudies.astro';
+import Technology from '../sections/Technology.astro';
+import Doctors from '../sections/Doctors.astro';
+import ReviewsAndBooking from '../sections/ReviewsAndBooking.astro';
+import Footer from '../layout/Footer.astro';
+import type { Locale } from '../../i18n/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<Layout locale={locale}>
+  <main>
+    <Hero locale={locale} />
+    <Treatments locale={locale} />
+    <CaseStudies locale={locale} />
+    <Technology locale={locale} />
+    <Doctors locale={locale} />
+    <ReviewsAndBooking locale={locale} />
+  </main>
+  <Footer locale={locale} />
+</Layout>
