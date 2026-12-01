@@ -126,3 +126,32 @@
 ::view-transition-new(root) {
   animation: 380ms cubic-bezier(0.22, 1, 0.36, 1) both pageFadeIn;
 }
+
+/* Shared behaviour for home and internal pages. */
+html { color-scheme: light; scroll-padding-top: 100px; }
+body { min-width: 280px; }
+main { outline: none; }
+:where(h1, h2, h3) { text-wrap: balance; overflow-wrap: break-word; }
+:where(p, li) { overflow-wrap: break-word; }
+:where(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #1F83FF;
+  outline-offset: 4px;
+}
+:where(button, a, input) { touch-action: manipulation; -webkit-tap-highlight-color: #1f83ff20; }
+:where(section[id]) { scroll-margin-top: 100px; }
+.skip-link { position: fixed; top: 10px; inset-inline-start: 10px; z-index: 10000; padding: 12px 20px; background: #07253D; color: white; border-radius: 999px; transform: translateY(-160%); }
+.skip-link:focus { transform: translateY(0); }
+.demo-note { font-size: 12px; line-height: 1.8; color: #516373; }
+.ba-stage { touch-action: pan-y; }
+[dir="rtl"] :where(.uppercase, .tracking-wider) { letter-spacing: normal; }
+@media (max-width: 639px) {
+  .cta-notch { position: relative !important; height: auto !important; padding: 14px 0 0 !important; flex-wrap: wrap; background: transparent !important; }
+  .cta-notch > svg { display: none; }
+  .cta-notch > a { flex: 1 1 auto; padding-inline: 12px; font-size: 11px; min-height: 44px; }
+  #concierge-root { inset-inline-end: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
+  #concierge-drawer { width: min(350px, calc(100vw - 24px)); max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
